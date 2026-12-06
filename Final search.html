@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Research-informed science-fiction film starters for science teachers. Search short scenes by film, topic, age group and science discipline.">
+<meta name="theme-color" content="#0f172a">
+<title>SciFiStarters.org | Research-Informed Movie Starters for Science Teachers</title>
+<!-- Public release candidate: preserve source data; verify scene timings and local curriculum fit before classroom use. -->
+<style>
+:root { --primary:#0f172a; --accent:#2563eb; --accent-light:#eff6ff; --warn-bg:#fef3c7; --warn-border:#f59e0b; --warn-text:#92400e; --bg:#f8fafc; --card:#ffffff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+header { background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%); color:#fff; padding:2.5rem 1.25rem; text-align:center; }
+.badge { display:inline-block; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); padding:0.3rem 0.85rem; border-radius:999px; font-size:0.8rem; font-weight:600; margin-bottom:0.9rem; }
+header h1 { font-size:clamp(1.9rem,4vw,2.8rem); font-weight:800; margin-bottom:0.6rem; }
+header p.subtitle { max-width:720px; margin:0 auto 1.25rem; font-size:1.05rem; color:#dbeafe; }
+.credits-pill { display:inline-block; background:rgba(15,23,42,0.55); padding:0.5rem 1rem; border-radius:8px; font-size:0.85rem; color:#e2e8f0; }
+.credits-pill strong { color:#fff; }
+.credits-pill a { color:#93c5fd; text-decoration:underline; }
+.container { max-width:1140px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+.controls { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-bottom:1.5rem; display:grid; grid-template-columns:1fr; gap:0.85rem; }
+@media (min-width:768px) { .controls { grid-template-columns:2fr 1fr 1fr; } }
+input, select { width:100%; padding:0.7rem 0.9rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.95rem; background:#fff; color:var(--text); }
+.results-bar { display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem; font-size:0.9rem; color:var(--muted); }
+.grid { display:grid; grid-template-columns:1fr; gap:1.25rem; }
+@media (min-width:820px) { .grid { grid-template-columns:repeat(2,1fr); } }
+.card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.4rem; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 2px 8px rgba(15,23,42,0.04); }
+.tags { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.75rem; }
+.tag { font-size:0.75rem; font-weight:700; padding:0.25rem 0.6rem; border-radius:6px; background:var(--accent-light); color:var(--accent); }
+.tag.age { background:#f1f5f9; color:#334155; }
+.card h2 { font-size:1.25rem; color:var(--primary); margin-bottom:0.2rem; }
+.topic-line { font-size:0.9rem; font-weight:600; color:var(--accent); margin-bottom:0.9rem; }
+.section-block { margin-bottom:0.85rem; font-size:0.93rem; }
+.section-label { font-weight:700; font-size:0.78rem; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:0.15rem; }
+.misconception-box { background:var(--warn-bg); border-left:4px solid var(--warn-border); padding:0.75rem 0.9rem; border-radius:6px; margin-bottom:0.9rem; font-size:0.9rem; color:#451a03; }
+.misconception-box strong { color:var(--warn-text); display:block; font-size:0.78rem; text-transform:uppercase; margin-bottom:0.2rem; }
+.question-box { background:#f8fafc; border:1px solid #cbd5e1; padding:0.85rem; border-radius:8px; margin-bottom:1rem; }
+.question-box strong { display:block; font-size:0.78rem; text-transform:uppercase; color:var(--primary); margin-bottom:0.25rem; }
+.answer-box { background:#ecfdf5; border:1px solid #a7f3d0; padding:0.85rem; border-radius:8px; margin:0.75rem 0 1rem; font-size:0.92rem; }
+.answer-box summary { cursor:pointer; font-weight:700; color:#065f46; }
+.answer-box p { margin-top:0.55rem; color:#064e3b; }
+.project-btn { width:100%; background:var(--primary); color:#fff; border:none; padding:0.7rem 1rem; border-radius:8px; font-size:0.92rem; font-weight:600; cursor:pointer; }
+.project-btn:hover { background:var(--accent); }
+.about-section { margin-top:3rem; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:2rem; }
+.about-section h2 { font-size:1.4rem; color:var(--primary); margin-bottom:0.75rem; }
+.about-section p { margin-bottom:0.9rem; color:#334155; font-size:0.97rem; }
+.wipro-callout { background:var(--accent-light); border-left:4px solid var(--accent); padding:1rem 1.2rem; border-radius:6px; margin-top:1rem; }
+.modal { display:none; position:fixed; inset:0; background:#0f172a; color:#fff; z-index:1000; padding:2rem; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+.modal.open { display:flex; }
+.modal-meta { color:#93c5fd; font-size:1.1rem; font-weight:600; margin-bottom:1.25rem; text-transform:uppercase; }
+.modal-question { font-size:clamp(1.6rem,4vw,3.1rem); font-weight:700; max-width:960px; line-height:1.3; margin-bottom:2.5rem; }
+.close-btn { background:#fff; color:#0f172a; border:none; padding:0.8rem 1.6rem; border-radius:8px; font-size:1rem; font-weight:700; cursor:pointer; }
+
+/* Search sidebar and responsive clip library */
+.library-layout { display:grid; grid-template-columns:260px minmax(0,1fr); gap:1.5rem; align-items:start; }
+.controls { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.2rem; display:flex; flex-direction:column; gap:0.65rem; position:sticky; top:1rem; }
+.filter-heading { color:var(--primary); font-size:1.15rem; margin-bottom:0.25rem; }
+.control-label { color:var(--muted); font-size:0.8rem; font-weight:700; margin-top:0.25rem; }
+.controls input, .controls select { min-width:0; }
+.reset-btn { background:#e2e8f0; color:#1e293b; border:0; border-radius:8px; padding:0.65rem 0.9rem; font-weight:700; cursor:pointer; margin-top:0.35rem; }
+.reset-btn:hover { background:#cbd5e1; }
+.library-results { min-width:0; }
+.site-nav {
+  position:sticky; top:0; z-index:900; display:flex; justify-content:center;
+  align-items:center; flex-wrap:wrap; gap:.35rem 1.2rem; padding:.75rem 1rem;
+  background:rgba(255,255,255,.97); border-bottom:1px solid var(--border);
+  box-shadow:0 2px 8px rgba(15,23,42,.06);
+}
+.site-nav a { color:#1d4ed8; font-size:.9rem; font-weight:700; text-decoration:none; }
+.site-nav a:hover, .site-nav a:focus-visible { text-decoration:underline; }
+@media (max-width:819px) { .site-nav { position:static; } }
+@media (min-width:820px) { .controls { max-height:calc(100vh - 2rem); overflow-y:auto; } }
+.results-bar { align-items:center; }
+@media (max-width:819px) {
+  .library-layout { grid-template-columns:1fr; }
+  .controls { position:static; }
+}
+@media (min-width:820px) {
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+
+/* Curriculum framework and timestamp transparency */
+.curriculum-section { margin-top:2rem; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.6rem; }
+.curriculum-section h2 { color:var(--primary); font-size:1.4rem; margin-bottom:.45rem; }
+.curriculum-intro { color:#475569; margin-bottom:1rem; }
+.curriculum-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.8rem; margin:1rem 0; }
+.curriculum-card { border:1px solid var(--border); border-radius:9px; padding:1rem; background:#fff; }
+.curriculum-card h3 { color:var(--primary); font-size:1rem; margin-bottom:.4rem; }
+.curriculum-card p, .curriculum-card li { font-size:.88rem; color:#475569; }
+.curriculum-card ul { padding-left:1.1rem; margin-top:.35rem; }
+.curriculum-note { background:#eff6ff; border-left:4px solid #2563eb; padding:.9rem 1rem; border-radius:6px; margin-top:.8rem; font-size:.9rem; color:#1e3a8a; }
+.timestamp-note { margin-top:.35rem; padding:.45rem .6rem; border-radius:6px; background:#f8fafc; border:1px solid #e2e8f0; color:#475569; font-size:.78rem; }
+.timestamp-note strong { color:#334155; }
+
+.teacher-notes { border:1px solid var(--border); border-radius:8px; padding:.7rem .85rem; margin:.25rem 0 .9rem; background:var(--card); }
+.teacher-notes summary { cursor:pointer; color:var(--primary); font-weight:700; font-size:.9rem; }
+.teacher-notes[open] { padding-bottom:.2rem; }
+.teacher-notes .section-block { margin-top:.8rem; }
+.search-hint { color:#64748b; font-size:.82rem; margin:.35rem 0 .8rem; }
+
+/* Final-release accessibility, print and interaction polish */
+html { scroll-behavior:smooth; }
+:focus-visible { outline:3px solid #f59e0b; outline-offset:3px; }
+.skip-link { position:absolute; left:1rem; top:-5rem; z-index:2000; background:#fff; color:#0f172a; padding:.7rem 1rem; border-radius:8px; font-weight:700; }
+.skip-link:focus { top:1rem; }
+.card { min-width:0; }
+.card h2 { line-height:1.3; }
+.tag.application { background:#fef3c7; color:#92400e; }
+.timestamp-note { line-height:1.45; }
+.timestamp-note.status-locate { background:#fff7ed; border-color:#fed7aa; color:#9a3412; }
+.timestamp-note.status-provisional { background:#f8fafc; }
+.question-box { line-height:1.5; }
+.question-box .follow-up-question { margin-top:.7rem; padding-top:.65rem; border-top:1px solid #cbd5e1; }
+.question-box .follow-up-question strong { margin-bottom:.2rem; }
+.curriculum-link { border-left:3px solid #2563eb; padding:.55rem .7rem; background:#eff6ff; border-radius:5px; margin:.7rem 0; font-size:.88rem; }
+.research-link { font-size:.82rem; margin:.4rem 0 .8rem; }
+.research-link a { color:#1d4ed8; font-weight:700; text-decoration:underline; }
+button, input, select { font:inherit; }
+.project-btn:focus-visible, .reset-btn:focus-visible, .close-btn:focus-visible { outline-offset:3px; }
+.modal { overflow:auto; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } * { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+@media print {
+  body { background:#fff; color:#000; }
+  header { background:#fff !important; color:#000; padding:1rem 0; }
+  header p.subtitle, .badge, .credits-pill, nav, .controls, .project-btn, .modal { display:none !important; }
+  .container { max-width:none; padding:0; }
+  .library-layout { display:block; }
+  .grid { display:block; }
+  .card { break-inside:avoid; box-shadow:none; border:1px solid #999; margin:0 0 1rem; }
+  .teacher-notes, .answer-box { display:block; }
+  .teacher-notes > *, .answer-box > * { display:block; }
+  .curriculum-section, .about-section { break-inside:avoid; }
+  a { color:#000; }
+}
+</style>
+  <script data-goatcounter="https://jatherton.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to starter library</a>
+<header>
+  <div class="badge">OPEN-ACCESS GLOBAL SCIENCE RESOURCE &bull; RESEARCH-INFORMED</div>
+  <h1>SciFiStarters.org</h1>
+  <p class="subtitle">Find a science-fiction scene by film or lesson topic. Each starter gives you a scene to locate, a curriculum-linked focus question and a misconception to explore. The same scene may appear more than once when it offers genuinely different teaching applications — with teacher framing at the heart of every activity.</p>
+  <div class="credits-pill">Inspired by <a href="https://www.ase.org.uk/resources/school-science-review/issue-398/use-of-science-fiction-clips-lesson-starter-activities" target="_blank" rel="noopener"><em>School Science Review</em> research</a> by <strong>Justin Atherton &amp; Dr Heather King</strong> (King&rsquo;s College London) &bull; With sincere thanks to <strong>Wipro</strong> for their generous support</div>
+
+</header>
+<nav class="site-nav" aria-label="Page sections">
+  <a href="#main-content">Starter library</a>
+  <a href="#starter-method">How to use</a>
+  <a href="#curriculum">Curriculum map</a>
+  <a href="#timestamp-standard">Timing guidance</a>
+  <a href="#about">Research &amp; acknowledgements</a>
+  <a href="contact.html">Contact</a>
+</nav>
+<main class="container" id="main-content">
+  <div class="library-layout">
+    <aside class="controls" aria-label="Search and filter clips">
+      <h2 class="filter-heading">Find a starter</h2>
+      <label class="control-label" for="searchInput">Search films, topics or lesson questions</label>
+      <input type="search" id="searchInput" placeholder="e.g. Star Wars, sound, collision theory…" autocomplete="off" />
+      <p class="search-hint">Search by film title, scientific vocabulary, related terms or lesson question. Related words (for example, atoms and particles) help you discover a clip; the card explains where scientific terms are related but not interchangeable. Results use curated teaching keywords, not incidental mentions in scene descriptions or answers.</p>
+      <label class="control-label" for="ageFilter">Age group</label>
+      <select id="ageFilter">
+        <option value="All">All Ages (5–18)</option>
+        <option value="Primary">Primary (Ages 5–11)</option>
+        <option value="Lower Secondary">Lower Secondary (Ages 11–14)</option>
+        <option value="Upper Secondary">Upper Secondary (Ages 14–18)</option>
+      </select>
+      <label class="control-label" for="subjectFilter">Science discipline</label>
+      <select id="subjectFilter">
+        <option value="All">All Science Disciplines</option>
+        <option value="Physics">Physics</option>
+        <option value="Chemistry">Chemistry</option>
+        <option value="Biology">Biology</option>
+        <option value="Earth & Space">Earth &amp; Space</option>
+      </select>
+      <label class="control-label" for="topicFilter">Science topic</label>
+      <select id="topicFilter"><option value="All">All topics</option></select>
+      <label class="control-label" for="filmFilter">Film title</label>
+      <select id="filmFilter"><option value="All">All films</option></select>
+      <button type="button" class="reset-btn" id="resetFiltersBtn">Clear filters</button>
+    </aside>
+    <div class="library-results">
+      <div class="results-bar"><span id="resultsCount">Loading starter clips…</span><span>Check the exact edition, extract and age suitability before teaching.</span></div>
+      <section class="grid" id="cardsGrid"></section>
+    </div>
+  </div>
+
+  <section class="curriculum-section" id="starter-method">
+    <h2>A research-informed 10-minute starter</h2>
+    <p class="curriculum-intro">The clip is the stimulus, not the lesson. Atherton and King’s study found that engagement and conceptual connections depended on purposeful teacher framing, questioning and discussion.</p>
+    <div class="curriculum-grid">
+      <article class="curriculum-card"><h3>1. Retrieve (before the clip)</h3><p>Display three to five short questions on relevant prior knowledge and vocabulary while pupils settle. Keep them brief, check responses, and use them to prepare pupils to notice the science. They can be written for the topic rather than the film.</p></article>
+      <article class="curriculum-card"><h3>2. Frame the viewing</h3><p>State the lesson objective, explain why this scene is being shown and give pupils the focus question on the clip card. Where useful, ask the focus question before pressing play so pupils watch with a purpose.</p></article>
+      <article class="curriculum-card"><h3>3. Watch actively</h3><p>Show only the selected extract. Ask pupils to look for the scientific idea, analogy or claim that the scene invites them to consider.</p></article>
+      <article class="curriculum-card"><h3>4. Discuss and evaluate</h3><p>Use think–pair–share or mini-whiteboards. Ask what the scene gets right, what is fictional or inaccurate, and what evidence supports the explanation.</p></article>
+      <article class="curriculum-card"><h3>5. Resolve misconceptions</h3><p>Use the misconception note on each card to guide clarification. Make sure the accurate science is explicit before moving into the main lesson.</p></article>
+    </div>
+    <div class="curriculum-note"><strong>Important:</strong> A clip should not be played as a reward or as entertainment without a learning purpose. The teacher’s explanation and discussion are essential parts of the activity.</div>
+  </section>
+
+  <section class="curriculum-section" id="multiple-applications">
+    <h2>One scene, more than one teaching purpose</h2>
+    <p class="curriculum-intro">A scene may appear in more than one subject or topic when each entry offers a distinct and worthwhile learning application. These are separate teaching starters, not accidental duplicates: each has its own lesson objective, focus question, science explanation and misconception to address. Existing activities are retained when a new application is added.</p>
+  </section>
+  <section class="curriculum-section" id="curriculum">
+    <h2>Science Curriculum Coverage Map</h2>
+    <p class="curriculum-intro">The long-term aim is to build a balanced library of film starters across the whole science curriculum, not simply collect memorable scenes. This first framework uses the science programmes of study for England (Key Stages 1–4) as its starting point because the current library already uses KS1–KS4 age guidance.</p>
+    <div class="curriculum-grid">
+      <article class="curriculum-card"><h3>Biology</h3><ul><li>Cells, organisation and body systems</li><li>Living things, habitats and ecology</li><li>Plants, photosynthesis and bioenergetics</li><li>Inheritance, variation, evolution and genetics</li><li>Health, disease and homeostasis</li></ul><p><strong>Current examples:</strong> plants and habitats (WALL-E); DNA and fossils (Jurassic Park); genetic screening (Gattaca); water as a photosynthesis retrieval prompt (Gremlins); circulation (Fantastic Voyage); infection transmission (Contagion).</p></article>
+      <article class="curriculum-card"><h3>Chemistry</h3><ul><li>Particles, states of matter and separation</li><li>Atoms, elements, compounds and the periodic table</li><li>Bonding, structure and material properties</li><li>Chemical changes, equations and quantitative chemistry</li><li>Energy changes, rates, organic chemistry and resources</li></ul><p><strong>Current examples:</strong> rates of reaction (The Empire Strikes Back; Gremlins); hydrazine and combustion (The Martian); fusion versus chemical reactions (Spider-Man 2).</p></article>
+      <article class="curriculum-card"><h3>Physics</h3><ul><li>Forces, motion and pressure</li><li>Energy stores, transfers and resources</li><li>Electricity, circuits and electrical safety</li><li>Waves, light and sound</li><li>Magnetism, electromagnets and electromagnetism</li><li>Particle model and atomic physics</li></ul><p><strong>Current examples:</strong> forces and robotics (Big Hero 6); sound in space (Star Wars); electromagnets (You Only Live Twice); lasers and electrical safety (Goldfinger).</p></article>
+      <article class="curriculum-card"><h3>Earth &amp; Space</h3><ul><li>Earth structure, rocks and the atmosphere</li><li>Space physics, the Solar System and the universe</li><li>Climate, environmental change and natural resources</li></ul><p><strong>Current examples:</strong> Earth's internal structure and magnetic field (The Core); human impact and planetary environment (WALL-E).</p></article>
+      <article class="curriculum-card"><h3>Working Scientifically</h3><ul><li>Asking questions and developing hypotheses</li><li>Planning investigations and identifying variables</li><li>Using apparatus, measurement and safe procedures</li><li>Recording, presenting and analysing evidence</li><li>Evaluating methods, uncertainty and conclusions</li><li>Considering models, scientific explanations and ethics</li></ul><p><strong>Across the library:</strong> use each clip to evaluate evidence, test a model, identify an unrealistic claim or design a follow-up investigation.</p></article>
+    </div>
+    <div class="curriculum-note"><strong>Coverage status: framework established; full audit still in progress.</strong> Individual cards now show a National Curriculum connection where a specific programme-of-study link has been identified. Other entries remain topic-linked and require a fuller objective-by-objective audit; do not assume that every clip has been fully mapped. The framework currently starts with England; international curriculum cross-mapping can follow.</div>
+    <p style="font-size:.82rem;color:#64748b;margin-top:.8rem;">Reference framework: <a href="https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study" target="_blank" rel="noopener">Department for Education – National curriculum in England: science programmes of study</a>.</p>
+  </section>
+  <section class="curriculum-section" id="timestamp-standard">
+    <h2>Consistent Clip Timestamp Standard</h2>
+    <p class="curriculum-intro">All clip entries use the same time format so teachers can locate scenes quickly and compare entries consistently.</p>
+    <div class="curriculum-grid">
+      <article class="curriculum-card"><h3>Format</h3><p><strong>HH:MM:SS–HH:MM:SS</strong></p><p>Use a start and end time for the shortest useful teaching extract, not the whole sequence where a shorter moment will do.</p></article>
+      <article class="curriculum-card"><h3>Verification</h3><p>Record the film edition or release used to check the timecode (for example, a named Blu-ray, DVD or streaming edition). Intro logos, opening credits, PAL/NTSC versions and platform edits can shift timings.</p></article>
+      <article class="curriculum-card"><h3>Honest status labels</h3><p><strong>Verified:</strong> checked against a named edition.</p><p><strong>Provisional:</strong> indicative timing; teacher should check their copy.</p><p><strong>To locate:</strong> scene identified, exact in/out points not yet checked.</p></article>
+    </div>
+    <div class="curriculum-note"><strong>Current library status:</strong> timings already present in entries are retained, but are treated as provisional until checked against a named edition. Entries without precise timings are marked for location rather than given guessed timecodes. This keeps the presentation consistent without implying that an unverified time is exact.</div>
+  </section>
+
+  <section class="about-section" id="about">
+    <h2>From Classroom Research to Global Practice</h2>
+    <p><strong>SciFiStarters.org</strong> translates findings from MA Science Education research conducted by <strong>Justin Atherton</strong> and <strong>Dr Heather King</strong> at <strong>King&rsquo;s College London</strong>, published in the Association for Science Education&rsquo;s <a href="https://www.ase.org.uk/resources/school-science-review/issue-398/use-of-science-fiction-clips-lesson-starter-activities" target="_blank" rel="noopener" style="color:#2563eb;font-weight:600;"><em>School Science Review</em> (Issue 398): &ldquo;The use of science fiction clips as lesson starter activities&rdquo;</a>.</p>
+    <p>The paper reports that short science-fiction clips can support engagement, recall and conceptual discussion when teachers connect the narrative explicitly to learning objectives and address inaccuracies. The cards on this site translate that approach into practical prompts; they are starting points for teacher planning, not a substitute for checking the science, curriculum fit or suitability of the exact extract.</p>
+    <div class="wipro-callout"><strong>Thank You to Wipro:</strong> This open-access resource was made possible through the generous financial support of <strong>Wipro</strong>, who funded 70% of the MA Science Education tuition fees at King&rsquo;s College London that enabled the research behind this project. Built as a free, global tool to thank Wipro and ensure their support for teacher research translates directly into everyday help for primary and secondary science classrooms worldwide.</div>
+  </section>
+</main>
+<div class="modal" id="whiteboardModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalMeta modalQuestion">
+  <div class="modal-meta" id="modalMeta"></div>
+  <div class="modal-question" id="modalQuestion"></div>
+  <button class="close-btn" id="closeModalBtn">Exit Whiteboard Mode</button>
+</div>
+<script>
+var STARTER_CLIPS = [
+  { film:"WALL-E (2008)", age:"Primary", ageLabel:"Primary (Ages 5–11 / KS1–KS2)", subject:"Biology", topic:"Plants, Habitats & Human Impact", lesson:"What do plants need to survive?", whichBit:"Opening 15 minutes (~00:02:00 – 00:16:00): WALL-E compacts towers of rubbish on a barren Earth before discovering a single green seedling growing inside an old boot.", howItLinks:"Introduces what plants need to survive (water, light, soil/nutrients) and sparks discussion on recycling, waste, and caring for habitats.", misconception:"In the film, Earth has zero plants left yet still has breathable air and dust storms. In real life, plants and algae produce the oxygen animals need to breathe.", question:"What did that tiny plant inside the boot need in order to grow, and why couldn't humans stay on Earth without plants?", answer:"It needed suitable conditions including water, light, warmth and nutrients. Plants make their own food by photosynthesis and release oxygen; plants and algae support food webs and help maintain Earth's oxygen supply." },
+  { film:"Big Hero 6 (2014)", age:"Primary", ageLabel:"Primary (Ages 5–11 / KS2)", subject:"Physics", topic:"Forces, Materials & Robotics", lesson:"How do forces make robots move?", whichBit:"Hiro's microbots demonstration (~00:18:30 – 00:21:00): Thousands of tiny magnetic robots link together using a neural transmitter to build structures and carry heavy objects.", howItLinks:"Demonstrates how simple building blocks can join into strong structures and introduces magnetic attraction and engineering design.", misconception:"Tiny coin-sized batteries could not power thousands of microbots to lift heavy vehicles against gravity for long periods.", question:"How do the microbots stick together to form bridges and towers, and what everyday materials behave like solids or liquids depending on how they are packed?", answer:"In the film, the microbots are controlled to connect and form larger structures. This is a fictional example of robotics and engineering; in real life, small units can be assembled into larger structures, but they do not behave exactly as shown." },
+  { film:"The Iron Giant (1999)", age:"Primary", ageLabel:"Primary (Ages 5–11 / KS1–KS2)", subject:"Chemistry", topic:"Properties of Materials & Metals", lesson:"Why are metals useful engineering materials?", whichBit:"Scrapyard meal scene (~00:34:00 – 00:37:30): Hogarth feeds the Giant scrap metal cars and girders while avoiding non-metal objects.", howItLinks:"Helps younger learners classify materials (metals vs. plastics, rubber, and glass) and discuss properties such as strength, hardness, and magnetism.", misconception:"Eating metal wouldn't fuel a robot—machines need electrical or chemical energy sources rather than digesting solid steel.", question:"Which parts of the scrapyard cars are made of metal, and how could we test which pieces are magnetic?", answer:"Car bodies and structural parts may be made from steel or aluminium, while engines and other components contain several materials. Test pieces with a magnet: iron and most steels are attracted, while aluminium is not." },
+
+  { film:"A Christmas Story (1983)", searchTerms:"Christmas winter cold ice frozen tongue metal pole thermal conductivity heat transfer conductors insulators materials", age:"Primary", ageLabel:"Primary (Ages 9–11 / KS2)", subject:"Physics", topic:"Thermal Conductivity & Properties of Materials", lesson:"Why does a metal object feel colder than a wooden one?", whichBit:"Winter scene in which a child’s tongue sticks to a metal flagpole. Preview the extract carefully and check its suitability for your class; use only the brief moment needed to establish the question.", howItLinks:"Use the scene as a question prompt about thermal energy transfer and material properties. Metal is a good thermal conductor, so it transfers thermal energy away from the warmer tongue more quickly than wood or many insulating materials. The film is not a controlled experiment, so follow with a fair comparison of materials.", analogy:"The scene makes heat transfer memorable, but it is not a model of particles or a safe experiment to reproduce. Pupils should compare materials using a safe classroom investigation, never by touching tongues or skin to cold metal.", misconception:"Metal is not necessarily colder than wood when both have been in the same room. They may be at the same temperature; metal feels colder because it conducts thermal energy away from skin more rapidly.", question:"If a metal pole and a wooden post have been outside all night, why might the metal feel much colder even if both are at the same temperature?", followUpQuestion:"How could we test which materials are good thermal conductors fairly, and what would we need to keep the same?", answer:"Both objects may be at the same temperature. Metal has a higher thermal conductivity than wood, so thermal energy moves from the warmer skin into the metal more quickly. A fair test would compare equal-sized samples under the same starting conditions and measure temperature change over the same time. Never recreate the film stunt.", curriculumLink:"England National Curriculum, KS2 (Years 5–6): compare and group everyday materials by properties, including thermal conductivity. This clip is a stimulus for investigating that property, not evidence on its own.", timestampStatus:"Scene locator only; check the exact extract and edition before use." },
+  { film:"Fantastic Voyage (1966)", searchTerms:"blood bloodstream circulation heart blood vessels red blood cells oxygen nutrients transport human body", age:"Primary", ageLabel:"Primary (Ages 9–11 / KS2)", subject:"Biology", topic:"Circulation & Transport in the Human Body", lesson:"How does blood transport substances around the body?", whichBit:"The miniaturised crew’s journey through blood vessels. Locate a short, age-appropriate extract that clearly shows the crew travelling through the bloodstream; preview the sequence before use.", howItLinks:"The journey provides a visualisation of an internal system pupils cannot normally observe. Use it to discuss the heart, blood vessels and blood as a transport system: oxygen and nutrients are carried to cells, while carbon dioxide and other waste products are carried away.", analogy:"The crew’s journey helps pupils picture movement through blood vessels, but they are fictional passengers. The film does not show blood components or circulation at realistic scale and should not be treated as a literal scientific representation.", misconception:"Blood is not simply a red liquid carrying oxygen. It contains plasma, red blood cells, white blood cells and platelets, which have different functions. The heart pumps blood through blood vessels.", question:"Imagine you are following the crew through a blood vessel. What useful substances are being carried to body cells, and what substances need to be carried away?", followUpQuestion:"What might happen to a muscle cell if its blood supply could not deliver enough oxygen and glucose? Use the role of respiration in your explanation.", answer:"Blood transports oxygen from the lungs and absorbed nutrients such as glucose from the digestive system to cells. It carries carbon dioxide away from cells towards the lungs and other waste products towards organs such as the kidneys. Cells use glucose and oxygen in aerobic respiration to transfer energy for life processes.", curriculumLink:"England National Curriculum, KS2 (Years 3–6): describe the functions of the heart, blood vessels and blood in the circulatory system; recognise the impact of diet, exercise, drugs and lifestyle on how the body functions. Preview carefully and select an appropriate extract.", timestampStatus:"Scene to locate; no verified timestamp supplied." },  { film:"You Only Live Twice (1967)", age:"Lower Secondary", ageLabel:"Lower Secondary (Ages 11–14 / KS3)", subject:"Physics", topic:"Electromagnets & Magnetic Materials", lesson:"How do electromagnets work?", whichBit:"Tokyo car chase (~01:14:20 – 01:16:05): A helicopter lowers a giant electromagnet onto a getaway car, lifts it into the air, and drops it into Tokyo Bay.", howItLinks:"Illustrates how switching an electric current on turns a coil and core into a temporary magnet that attracts steel—and releases it when switched off.", misconception:"A helicopter-portable electromagnet of that size couldn't generate a field strong enough to lift a 1.5-tonne car, and the extra weight would crash the helicopter.", question:"Why does the magnet only pick up the car when the pilot flips the switch—and why wouldn't this trick work on a modern aluminium-bodied car?", answer:"An electromagnet produces a magnetic field when electric current flows through its coil. Switching off the current greatly reduces the field. Aluminium is not ferromagnetic, so an ordinary electromagnet would not attract it strongly as it attracts iron or steel." },
+  { film:"Jurassic Park (1993)", age:"Lower Secondary", ageLabel:"Lower Secondary (Ages 11–14 / KS3)", subject:"Biology", topic:"DNA, Extinction & Fossils", lesson:"What can DNA tell us about living things?", whichBit:"Mr DNA animation tour (~00:19:30 – 00:23:00): Scientists explain extracting dinosaur blood from mosquitoes trapped in amber and filling DNA gaps with frog DNA.", howItLinks:"Introduces DNA as the genetic code stored inside cells and explains how amber preserves ancient organisms as fossils.", misconception:"DNA breaks down over tens of thousands of years—intact dinosaur DNA cannot survive 65 million years in amber, nor can frog DNA simply patch missing sequences.", question:"Where inside a cell is DNA found, and why can't scientists actually bring back dinosaurs from mosquitoes trapped in amber?", answer:"In eukaryotic cells, most DNA is found in the nucleus, with small amounts in mitochondria (and chloroplasts in plants). DNA degrades over time; intact dinosaur DNA has not been recovered from amber, and missing DNA cannot simply be replaced with frog DNA." },
+  { film:"Star Wars: Episode IV – A New Hope (1977)", age:"Lower Secondary", ageLabel:"Lower Secondary (Ages 11–14 / KS3)", subject:"Physics", topic:"Sound Waves & Vacuum of Space", lesson:"Can sound travel through space?", whichBit:"Trench Run battle (~01:45:00 – 01:52:00): X-Wing and TIE fighters roar past the camera with loud engine screeches and laser blasts in deep space.", howItLinks:"Contrasts light waves (which travel through a vacuum) with sound waves (which require particles in a medium to vibrate).", misconception:"Students frequently assume loud explosions can be heard in space because nearly every sci-fi film adds dramatic sound effects.", question:"We can clearly see the laser flashes in deep space—so why wouldn't an astronaut actually hear the TIE fighters screaming past?", answer:"Sound is a mechanical wave and needs a medium such as air, liquid or solid particles to travel through. Space is close to a vacuum, so sound would not travel from a distant spacecraft to an astronaut through space. Light can travel through a vacuum." },
+  { film:"The Core (2003)", age:"Upper Secondary", ageLabel:"Upper Secondary (Ages 14–18 / GCSE–A-Level)", subject:"Earth & Space", topic:"Structure of the Earth & Magnetic Field", lesson:"What causes Earth's magnetic field?", whichBit:"Peach demonstration briefing (~00:22:00 – 00:26:30): Dr Keyes uses a peach and a blowtorch to explain Earth's crust, mantle, molten outer core, and magnetic field.", howItLinks:"Visualises Earth's internal layers and how convection currents in the liquid iron outer core generate Earth's protective magnetosphere.", misconception:"Earth's outer core could not suddenly stop spinning, nor could a vessel survive the extreme pressures (over 3 million atmospheres) and temperatures inside the mantle.", question:"How does Earth's liquid outer core protect life on the surface from solar radiation, and how do scientists know what is inside the Earth without drilling there?", answer:"Movement of electrically conducting liquid iron in the outer core helps generate Earth's magnetic field, which deflects many charged particles from the solar wind. Scientists infer Earth's internal structure using seismic waves from earthquakes, alongside gravity, magnetic and other evidence." },
+  { film:"Gattaca (1997)", age:"Upper Secondary", ageLabel:"Upper Secondary (Ages 14–18 / GCSE–A-Level)", subject:"Biology", topic:"Genetic Screening, Inheritance & Bioethics", lesson:"How are characteristics inherited?", whichBit:"Geneticist consultation (~00:11:30 – 00:14:30): Parents select an embryo screened to eliminate predispositions to heart disease, myopia, and genetic disorders.", howItLinks:"Connects directly to pre-implantation genetic diagnosis (PGD), polygenic vs. single-gene traits, and ethical debates around genetic determinism.", misconception:"Complex human traits like intelligence, musicality, and lifespan are heavily shaped by environment and hundreds of interacting genes—not guaranteed by a single embryo screen.", question:"Which conditions can genuinely be screened for using single-gene testing today, and why doesn't DNA alone determine a person's future health or ability?", answer:"Some conditions caused by changes in a single gene can be tested for, depending on the condition and clinical context. Many traits and common diseases are influenced by many genes and environmental factors, so DNA does not determine a person's future on its own." },
+  { film:"The Martian (2015)", age:"Upper Secondary", ageLabel:"Upper Secondary (Ages 14–18 / GCSE–A-Level)", subject:"Chemistry", topic:"Stoichiometry, Hydrazine & Combustion", lesson:"How do chemical reactions release energy?", whichBit:"Making water in the Hab (~00:34:00 – 00:38:30): Mark Watney decomposes hydrazine rocket fuel over an iridium catalyst to produce hydrogen and burns it with oxygen to make water.", howItLinks:"Demonstrates conservation of mass, catalytic decomposition, exothermic combustion reactions, and limiting reactants in a real-world problem-solving context.", misconception:"Burning pure hydrogen inside a sealed habitat carries a severe explosion risk—in the film, Watney forgets to account for the hydrogen he exhales before adjusting his calculation.", question:"Write the balanced symbol equation for hydrogen reacting with oxygen to form water—and explain why Watney's calculation nearly blew up the habitat.", answer:"The balanced equation is 2H₂ + O₂ → 2H₂O. The reaction releases energy. Hydrogen and oxygen can form an explosive mixture, so controlling quantities, ignition sources and ventilation is essential; the film dramatises the danger of handling hydrogen in a confined habitat." },
+  {
+    film:"Star Wars: Episode V – The Empire Strikes Back (1980)",
+    age:"Upper Secondary",
+    ageLabel:"Upper Secondary (Ages 14–18 / GCSE)",
+    subject:"Chemistry",
+    topic:"Rates of Reaction & Collision Theory", lesson:"How does the asteroid scene model collision theory?",
+    whichBit:"Asteroid field chase: The Millennium Falcon weaves through a dense field of moving and colliding asteroids while escaping Imperial pursuit. Check the timestamp against the version you use.",
+    howItLinks:"The asteroid field is a visual analogy for collision theory. Faster-moving asteroids can represent particles with greater kinetic energy at higher temperature; more asteroids in a given space can represent greater concentration; and smaller fragments can represent greater surface area of a solid reactant.",
+    misconception:"This is an analogy, not a literal chemical reaction. Higher temperature increases particles’ average kinetic energy; higher concentration increases collision frequency; and breaking a solid into smaller pieces increases its exposed surface area.",
+    question:"How does the asteroid scene model the factors that affect the rate of a chemical reaction?",
+    answer:"The scene can model collision theory: faster-moving asteroids represent particles moving faster at higher temperature; more asteroids in the same space represent higher concentration and more frequent collisions; and smaller, broken-up asteroids represent a larger surface area of a solid reactant, allowing more collisions. Successful reaction collisions must also have enough energy to overcome the activation energy."
+  },
+  {
+    film:"Spider-Man 2 (2004)",
+    searchTerms:"Spiderman Spider Man",
+    age:"Upper Secondary",
+    ageLabel:"Upper Secondary (Ages 14–18 / GCSE)",
+    subject:"Chemistry",
+    topic:"Rates of Reaction, Energy & Nuclear Fusion", lesson:"How does the nuclear fusion scene model the effect of temperature on particles?",
+    whichBit:"Dr Otto Octavius's fusion experiment (~00:33:07 – 00:39:03): Octavius initiates a fusion reaction in front of an audience. The energy output rises sharply, the experiment becomes unstable, and the containment system fails. Check the timestamp against your edition.",
+    howItLinks:"The scene can support two related but distinct discussions. First, the rapidly moving objects can be used as an analogy for particles at a higher temperature: particles have greater average kinetic energy and may collide more frequently. For a chemical reaction, the crucial point is that a greater proportion of collisions have enough energy to overcome the activation energy. Second, the experiment in the story is nuclear fusion, not a chemical reaction; make clear that GCSE collision theory is being used as an analogy for particle behaviour, not as an explanation of fusion.",
+    analogy:"The rapidly moving objects in the room represent particles moving faster at higher temperature; the increasing number of impacts represents more frequent collisions. The analogy helps visualise particle motion, but the objects are not molecules and the scene is not a literal model of nuclear fusion or a chemical reaction.",
+    misconception:"Nuclear fusion is not a chemical reaction. It involves atomic nuclei joining together, whereas chemical reactions involve rearrangement of electrons and chemical bonds. Higher temperature increases average particle kinetic energy; it does not simply make every collision successful. A reaction occurs only when collisions have sufficient energy to overcome the activation energy (and an appropriate orientation where relevant). The film's runaway energy release is not a realistic demonstration of GCSE collision theory.",
+    question:"Octavius's experiment releases energy at an increasing rate. How could scientists control the rate of a chemical reaction, and why is nuclear fusion fundamentally different from a chemical reaction?",
+    followUpQuestion:"How is the movement of objects in the room an analogy for collision theory? Explain what increasing temperature does to particle speed, collision frequency and the proportion of collisions with enough energy to react.",
+    curriculumLink:"England GCSE science (KS4): rates of reaction and the effect of temperature, explained using the particle model and collision theory. The article uses this clip specifically to explore how increasing temperature affects reaction rate. See the research discussion in School Science Review 108(398), p.48.",
+    researchNote:"Research basis: Atherton & King describe this scene as an analogy for particles moving faster and colliding more frequently as temperature increases (School Science Review 108(398), p.48). The clip supports discussion; teacher explanation must distinguish chemical collision theory from the nuclear fusion shown in the story.",
+    answer:"For many chemical reactions, increasing temperature gives particles more kinetic energy, so a greater proportion of collisions have enough energy to overcome the activation energy. Increasing concentration (or gas pressure) increases collision frequency, while increasing a solid's surface area exposes more particles for collisions. A catalyst provides an alternative pathway with a lower activation energy. However, Octavius's experiment is nuclear fusion: light atomic nuclei join to form a heavier nucleus, releasing energy. It is a nuclear process, not a chemical reaction, so GCSE collision theory does not directly explain the fusion process."
+  },
+  {
+    film:"Gremlins (1984)",
+    age:"Upper Secondary",
+    ageLabel:"Upper Secondary (Ages 14–18 / GCSE)",
+    subject:"Chemistry",
+    searchTerms:"rates of reaction reaction rate collision theory particles collisions concentration solution volume",
+    topic:"Rates of Reaction & Collision Theory", lesson:"How does the effect of the swimming pool link with concentration?",
+    whichBit:"First clip: water from a small jar spills onto Gizmo, causing five smaller creatures to emerge from his back (~00:25:24 \u2013 00:27:10). Check the timestamp against your edition.",
+    howItLinks:"After introducing collision theory, use the two Gremlins clips to focus on concentration. In this first clip, a small amount of water produces five new creatures. Ask students how the fictional effect might be used as an analogy for particle collisions, then compare it with the much larger event in the swimming pool clip.",
+    misconception:"The film presents a fictional process, not a real chemical reaction. The swimming-pool scene does not show an increase in concentration: both the number of particles and the volume increase. A higher concentration means more particles in a given volume, not simply more particles because there is more liquid. For a fair test, keep the solution volume constant while changing concentration.",
+    question:"How do the two Gremlins clips link to collision theory, and does the much larger swimming-pool effect mean that the concentration has increased?",
+    answer:"The two clips present a fictional process that can be used as an analogy for discussing collision theory. The pool contains a much larger number of creatures, suggesting more particles and potentially more collisions overall, but the volume is also much larger. This is not an increase in concentration. Concentration describes the number of particles in a given volume. In the lesson investigation, students prepared 50 cm\u00b3 sodium thiosulphate solutions; higher concentrations contained more sodium thiosulphate particles, but the solution volume was kept constant while concentration changed."
+  },
+  {
+    film:"Gremlins (1984)",
+    age:"Upper Secondary",
+    ageLabel:"Upper Secondary (Ages 14–18 / GCSE)",
+    subject:"Chemistry",
+    searchTerms:"rates of reaction reaction rate collision theory particles collisions concentration solution volume",
+    topic:"Rates of Reaction & Collision Theory", lesson:"How does the effect of the swimming pool link with concentration?",
+    whichBit:"Second clip, later in the film: one of the Mogwai jumps into a swimming pool, producing a far larger number of creatures. Check and record the timestamp against your edition.",
+    howItLinks:"The much larger fictional effect invites students to consider whether a larger number of particles means a higher concentration. Link the scene to collision theory: more particles can mean more collisions overall, but concentration depends on the number of particles in a given volume.",
+    misconception:"The film presents a fictional process, not a real chemical reaction. The swimming-pool scene does not show an increase in concentration: both the number of particles and the volume increase. A higher concentration means more particles in a given volume, not simply more particles because there is more liquid. For a fair test, keep the solution volume constant while changing concentration.",
+    question:"The swimming-pool scene produces far more creatures. Does this mean the concentration has increased? Explain your answer using particles and volume.",
+    answer:"The two clips present a fictional process that can be used as an analogy for discussing collision theory. The pool contains a much larger number of creatures, suggesting more particles and potentially more collisions overall, but the volume is also much larger. This is not an increase in concentration. Concentration describes the number of particles in a given volume. In the lesson investigation, students prepared 50 cm\u00b3 sodium thiosulphate solutions; higher concentrations contained more sodium thiosulphate particles, but the solution volume was kept constant while concentration changed."
+  },
+
+  {
+    film:"Goldfinger (1964)",
+    searchTerms:"James Bond 007 laser",
+    age:"Lower Secondary",
+    ageLabel:"Lower Secondary (Ages 11–14 / KS3)",
+    subject:"Physics",
+    topic:"Light, Lasers & Straight-Line Propagation",
+    lesson:"Light travels in straight lines",
+    whichBit:"Laser table scene: Goldfinger threatens Bond with a powerful laser that moves towards him. Check the timestamp against the version you use.",
+    howItLinks:"A striking prompt for discussing how light travels, how a laser produces a narrow beam, and how energy carried by light can be absorbed by materials.",
+    misconception:"A laser beam is not a solid blade that mechanically cuts through material. Whether a laser can cut something depends on its power, wavelength, focus, exposure time and the material's ability to absorb the energy. The scene greatly exaggerates how quickly and cleanly a person could be cut.",
+    question:"How can a beam of light cut or damage a material, and what properties would a laser need to do this?",
+    answer:"A laser concentrates electromagnetic energy into a narrow beam. If a material absorbs enough of that energy, it heats up and may melt, burn or vaporise. Cutting depends on factors including laser power, focus, exposure time and the material; ordinary light does not behave like a physical blade."
+  },
+  {
+    film:"Goldfinger (1964)",
+    searchTerms:"James Bond 007 Oddjob hat electrocution",
+    age:"Upper Secondary",
+    ageLabel:"Upper Secondary (Ages 14–18 / GCSE)",
+    subject:"Physics",
+    topic:"Electricity, Current & Electrical Safety",
+    lesson:"Complete circuits",
+    whichBit:"Oddjob's electrocution: Oddjob's metal-rimmed hat becomes part of an electrical circuit and he is electrocuted when the circuit is completed. Check the timestamp against the version you use.",
+    howItLinks:"Use the scene to explore what completes an electrical circuit, how current can pass through a conducting path, and why contact with live electrical equipment is dangerous.",
+    misconception:"The danger is not determined simply by the number of volts. The current through the body, its path, duration of contact and the body's resistance all matter. The scene should not be used to suggest that a particular voltage always produces the same injury.",
+    question:"What must happen for an electric current to flow through Oddjob, and why can contact with an electrical circuit be dangerous?",
+    answer:"A current flows when there is a complete conducting path and a potential difference that drives charge around it. The human body can conduct electricity, especially when skin is wet or damaged. The severity of an electric shock depends on current, its route through the body and how long contact lasts, as well as the conditions and voltage."
+  },
+  {
+    film:"Goldfinger (1964)",
+    searchTerms:"James Bond 007 bath electrocution",
+    age:"Lower Secondary",
+    ageLabel:"Lower Secondary (Ages 11–14 / KS3)",
+    subject:"Physics",
+    topic:"Electrical Conductors, Insulators & Dissolved Ions",
+    lesson:"Electrical safety",
+    whichBit:"Opening bath electrocution scene: a character is electrocuted while in a bath. Check the timestamp against the version you use.",
+    howItLinks:"The scene can introduce electrical conduction in liquids and the role of dissolved ions. It is an opportunity to distinguish pure water from the water normally found in homes.",
+    misconception:"Pure water is a very poor conductor compared with ordinary tap water. Tap water conducts because it contains dissolved ions; it is not accurate to say that all water conducts electricity equally well.",
+    question:"Why is water from a bath or tap more electrically conductive than very pure water, and why is electricity near water so dangerous?",
+    answer:"Dissolved substances in tap and bath water provide mobile ions that carry electric charge. Very pure water contains very few ions and is a poor conductor, although it is not a perfect insulator. Electricity near water is dangerous because water containing dissolved ions can provide a path for current through a person."
+  },
+  {
+    film:"Goldfinger (1964)",
+    searchTerms:"James Bond 007 car crushing electromagnet",
+    age:"Lower Secondary",
+    ageLabel:"Lower Secondary (Ages 11–14 / KS3)",
+    subject:"Physics",
+    topic:"Electromagnets & Magnetic Materials",
+    lesson:"Uses of electromagnets",
+    whichBit:"Car-crushing scene: a powerful electromagnet is used in the process of lifting and crushing a car. Check the timestamp against the version you use.",
+    howItLinks:"Introduces electromagnets in industrial settings and invites students to consider which parts of a vehicle are attracted to a magnet.",
+    misconception:"An electromagnet does not attract every metal. It strongly attracts ferromagnetic materials such as iron and many steels, but not aluminium, copper or most other non-magnetic metals.",
+    question:"Would an electromagnet lift every part of a car equally well? Which materials in a car would it attract?",
+    answer:"An electromagnet strongly attracts iron and many types of steel. It would not strongly attract aluminium, copper, glass, plastic or rubber. A car contains a mixture of materials, so the magnet would act on some components much more strongly than others."
+  },
+  {
+    film:"Thunderball (1965)",
+    searchTerms:"James Bond 007 jetpack rocket pack",
+    age:"Lower Secondary",
+    ageLabel:"Lower Secondary (Ages 11–14 / KS3)",
+    subject:"Physics",
+    topic:"Forces, Thrust & Newton's Third Law",
+    lesson:"Forces, thrust and propulsion",
+    whichBit:"Jetpack scene: Bond uses a rocket-powered jetpack to rise into the air and move away. Check the timestamp against the version you use.",
+    howItLinks:"A visual introduction to thrust and balanced forces. Students can consider how expelling hot gas downwards can produce an upward force on the jetpack and its wearer.",
+    misconception:"A jetpack cannot simply lift a person because flames are visible. It needs sufficient thrust to overcome the combined weight of the person and equipment, as well as enough fuel and control to remain stable.",
+    question:"What force pushes Bond upwards when he uses the jetpack, and what must be true about that force for him to rise?",
+    answer:"The jetpack produces thrust by expelling gas downwards. By Newton's third law, the gas exerts an equal and opposite force upwards on the jetpack. To accelerate upwards, the thrust must be greater than the combined weight of Bond and the equipment; if the forces are balanced, he would not accelerate."
+  },
+  {
+    film:"On Her Majesty's Secret Service (1969)",
+    searchTerms:"James Bond 007 bobsleigh bob sleigh",
+    age:"Upper Secondary",
+    ageLabel:"Upper Secondary (Ages 14–18 / GCSE)",
+    subject:"Physics",
+    topic:"Momentum, Impulse & Collisions",
+    lesson:"Conservation of momentum",
+    whichBit:"Bobsleigh sequence: Bond is involved in a fast-moving bobsleigh chase. Use the sequence to discuss changes in speed and direction, and check the timestamp against your edition.",
+    howItLinks:"The sequence provides a context for momentum and the forces involved when a moving object changes speed or direction. It can lead into impulse and the effect of collision time.",
+    misconception:"A person does not experience a change in momentum without a force. A very rapid change in momentum can involve a large force, so surviving a sudden stop or collision is not guaranteed simply because someone is fit or protected.",
+    question:"Why can a sudden change in a bobsleigh's speed or direction produce such a large force on its passengers?",
+    answer:"Momentum is mass multiplied by velocity. A change in momentum occurs when a resultant force acts. For a given change in momentum, reducing the time taken increases the average force (impulse = change in momentum). Padding and other safety features can increase the time over which a person stops and reduce the average force."
+  },
+  {
+    film:"Live and Let Die (1973)",
+    searchTerms:"James Bond 007 magnetic watch crocodiles boat",
+    age:"Lower Secondary",
+    ageLabel:"Lower Secondary (Ages 11–14 / KS3)",
+    subject:"Physics",
+    topic:"Magnetism & Magnetic Materials",
+    lesson:"Electromagnets",
+    whichBit:"Magnetic watch and boat scene: Bond tries to use his magnetic watch to pull a boat towards him before escaping across crocodiles. Check the timestamp against the version you use.",
+    howItLinks:"A memorable way to explore magnetic attraction and test which materials are attracted to a magnet.",
+    misconception:"A magnet does not attract every metal. Strong attraction is expected with ferromagnetic materials such as iron, nickel, cobalt and many steels, but not with metals such as aluminium or copper. A small watch magnet would also have limited strength and range.",
+    question:"Which materials could Bond's magnetic watch attract, and why would it not pull every metal object towards him?",
+    answer:"A magnet strongly attracts ferromagnetic materials, including iron, nickel, cobalt and many steels. It does not strongly attract metals such as aluminium or copper. The force also becomes weaker with distance, so a small watch magnet would not be able to pull a heavy boat over a substantial distance."
+  },
+  {
+    film:"The Spy Who Loved Me (1977)",
+    searchTerms:"James Bond 007 ski chase parachute",
+    age:"Lower Secondary",
+    ageLabel:"Lower Secondary (Ages 11–14 / KS3)",
+    subject:"Physics",
+    topic:"Friction, Air Resistance & Pressure",
+    lesson:"Friction",
+    whichBit:"Ski chase and parachute sequence: Bond skis down a mountain before deploying a parachute. Check the timestamp against the version you use.",
+    howItLinks:"The ski sequence can prompt discussion of friction and motion on snow; the parachute provides a way into air resistance. Ski surface area also offers a link to pressure.",
+    misconception:"Skis do not make a person weightless or remove friction. Their broad surface spreads a person's weight over a larger area, reducing pressure on the snow. Air resistance depends on factors including speed, shape and cross-sectional area.",
+    question:"How do skis help Bond move over snow without sinking as deeply, and what changes when he opens his parachute?",
+    answer:"Skis spread the person's weight over a larger area, reducing pressure on the snow. Friction between skis and snow still acts, although the amount depends on the surfaces and conditions. A parachute greatly increases air resistance; as the downward weight and upward drag approach balance, the rate of falling becomes more nearly constant."
+  },
+  {
+    film:"The Spy Who Loved Me (1977)",
+    searchTerms:"James Bond 007 Jaws electromagnet",
+    age:"Lower Secondary",
+    ageLabel:"Lower Secondary (Ages 11–14 / KS3)",
+    subject:"Physics",
+    topic:"Electromagnets, Magnetic Materials & Magnetic Fields",
+    lesson:"Electromagnets",
+    whichBit:"Jaws and the electromagnet: Jaws encounters a powerful electromagnet. Check the timestamp and exact moment against the version you use.",
+    howItLinks:"The scene can be used to identify magnetic materials and investigate how the strength of an electromagnet can be changed.",
+    misconception:"An electromagnet will not attract every metal object. Its strength depends on factors such as the current, number of turns in the coil and the core material; the scene's effects are exaggerated.",
+    question:"What would Jaws's metal teeth need to be made from to be strongly attracted to an electromagnet, and how could the electromagnet be made stronger?",
+    answer:"The teeth would need to contain a ferromagnetic material such as iron or a suitable steel. An electromagnet can be made stronger by increasing the current, increasing the number of turns in its coil, or using an appropriate soft iron core. It would not strongly attract all metals."
+  },
+  {
+    film:"Moonraker (1979)",
+    searchTerms:"James Bond 007 opening skydive Jaws circus tent",
+    age:"Upper Secondary",
+    ageLabel:"Upper Secondary (Ages 14–18 / GCSE)",
+    subject:"Physics",
+    topic:"Terminal Velocity, Air Resistance & Streamlining",
+    lesson:"Terminal velocity",
+    whichBit:"Opening skydive: Bond and Jaws fall through the air during a parachute-free sequence. The later landing on a circus tent can also be discussed. Check the timestamp against your edition.",
+    howItLinks:"A dramatic context for gravitational force, air resistance and terminal velocity. Students can consider how speed, body position and parachute deployment affect a falling person's motion.",
+    misconception:"A person does not continue accelerating indefinitely while falling through air. As speed increases, air resistance increases; terminal velocity is reached when drag balances weight. A circus tent would not guarantee a safe landing.",
+    question:"Why does a skydiver's acceleration decrease as they fall faster, and would landing on a circus tent necessarily make the landing safe?",
+    answer:"As a skydiver speeds up, air resistance increases. When drag equals weight, the resultant force is zero and the skydiver falls at terminal velocity. A tent might deform and increase the stopping time, but whether it could safely stop someone depends on its construction, height, tension and the person's speed; the film's landing is highly unrealistic."
+  },
+
+  {
+    film:"Moonraker (1979)",
+    searchTerms:"James Bond 007 centrifuge trainer g force",
+    age:"Upper Secondary",
+    ageLabel:"Upper Secondary (Ages 14–18 / GCSE)",
+    subject:"Physics",
+    topic:"Kinetic Energy, Circular Motion & G-Force",
+    lesson:"Kinetic energy",
+    whichBit:"Centrifuge trainer scene: Bond is spun in a training centrifuge and experiences increasing g-force. Check the timestamp against the version you use.",
+    howItLinks:"The scene can prompt discussion of motion in a circle, the force needed to keep an object moving in a circular path, and how speed relates to kinetic energy. The age range is a suggested starting point and should be reviewed for the class.",
+    misconception:"The sensation of being pushed outwards in a rotating centrifuge is not a separate outward force that keeps Bond moving in a circle. In an inertial frame, the seat supplies the inward resultant (centripetal) force needed for circular motion.",
+    question:"As the centrifuge spins faster, what happens to Bond's speed, kinetic energy and the force needed to keep him moving in a circle?",
+    answer:"If the radius stays the same, a higher rotational speed means a higher tangential speed and greater kinetic energy. For a fixed mass and radius, the required centripetal force increases with the square of speed. The centrifuge seat exerts the inward force that continually changes the direction of Bond’s velocity; the sensation commonly described as g-force is associated with the acceleration and contact forces acting on his body."
+  },
+  {
+    film:"For Your Eyes Only (1981)",
+    searchTerms:"James Bond 007 mountain climb cliff",
+    age:"Lower Secondary",
+    ageLabel:"Lower Secondary (Ages 11–14 / KS3)",
+    subject:"Physics",
+    topic:"Gravitational Potential Energy & Energy Transfers",
+    lesson:"Gravitational potential energy",
+    whichBit:"Mountain-climbing sequence: Bond climbs a steep mountain face. Use the ascent and any falls or changes in height to discuss energy transfers. Check the timestamp against the version you use.",
+    howItLinks:"A clear visual context for gravitational potential energy. Raising a person increases the energy stored in the gravitational field of the Earth-person system.",
+    misconception:"Gravitational potential energy is not simply 'used up' during a climb. Energy is transferred, mainly from chemical energy stores in the climber's muscles, to the gravitational potential energy store and to thermal stores.",
+    question:"How does Bond's gravitational potential energy change as he climbs, and where does the energy come from?",
+    answer:"As Bond gains height, the gravitational potential energy store of the Earth-Bond system increases. The energy comes from chemical energy stores in his body, transferred by his muscles. Some energy is also dissipated to the surroundings as thermal energy. Near Earth's surface, the change in gravitational potential energy can be calculated using ΔEₚ = mgh."
+  },
+  {
+    film:"Licence to Kill (1989)",
+    searchTerms:"James Bond 007 pressure decompression Krest",
+    age:"Upper Secondary",
+    ageLabel:"Upper Secondary (Ages 14–18 / GCSE–A-Level)",
+    subject:"Physics",
+    topic:"Pressure, Gas Laws & Effects on the Human Body",
+    lesson:"Pressure",
+    whichBit:"Pressure-chamber scene involving Milton Krest: a sudden change in pressure causes a dramatic physical effect. This is an intense scene; preview it for age suitability and check the timestamp against your edition.",
+    howItLinks:"The scene can introduce pressure and the effects of rapid pressure changes. It can lead to discussion of gas pressure, pressure differences and why controlled decompression matters.",
+    misconception:"The film's visual effect is not a reliable demonstration of what happens to a human body during decompression. Real effects depend on the pressure change, rate of change, gases involved and the body's exposure; the scene is highly sensationalised.",
+    question:"Why can a rapid change in pressure be dangerous, and why should the scene not be treated as a scientifically accurate demonstration of decompression?",
+    answer:"Pressure differences can cause gases to expand or contract and can affect air spaces in the body. The effects depend on the size and speed of the pressure change and the conditions involved. The film dramatises the outcome and should be used to raise questions about pressure, not as a literal account of human physiology."
+  },
+  {
+    film:"GoldenEye (1995)",
+    searchTerms:"James Bond 007 bungee jump dam",
+    age:"Lower Secondary",
+    ageLabel:"Lower Secondary (Ages 11–14 / KS3)",
+    subject:"Physics",
+    topic:"Gravitational Potential Energy & Kinetic Energy",
+    lesson:"Gravitational potential energy",
+    whichBit:"Opening bungee jump from the dam: Bond falls from a great height on an elastic cord. Check the timestamp against the version you use.",
+    howItLinks:"The sequence provides a visual introduction to energy stores and transfers as Bond falls and the cord stretches.",
+    misconception:"The energy does not disappear when the cord stretches. Gravitational potential energy is transferred into kinetic energy and then into the elastic potential energy store of the cord, with some energy dissipated to the surroundings.",
+    question:"As Bond falls on the bungee cord, how are energy stores transferred, and what stops him reaching the ground?",
+    answer:"As Bond falls, gravitational potential energy is transferred to kinetic energy. As the cord stretches, energy is transferred to its elastic potential energy store. The tension in the cord increases and eventually brings him to a momentary stop before pulling him back upwards. Some energy is dissipated as thermal energy and sound."
+  },
+  {
+    film:"GoldenEye (1995)",
+    searchTerms:"James Bond 007 plane falls off mountain catch up",
+    age:"Upper Secondary",
+    ageLabel:"Upper Secondary (Ages 14–18 / GCSE)",
+    subject:"Physics",
+    topic:"Forces, Air Resistance & Streamlining",
+    lesson:"gravitational energy to kinetic",
+    whichBit:"Plane sequence: Bond attempts to reach and board an aircraft after it has begun falling from a mountain. Check the timestamp against the version you use.",
+    howItLinks:"The scene can prompt analysis of relative motion, acceleration, gravity and air resistance. Students can consider whether a person could catch an aircraft that has already started moving.",
+    misconception:"A person cannot assume they can catch a falling aircraft by diving after it. The relative speeds, acceleration, drag, orientation and available time matter; the film sequence is an extreme action-film exaggeration.",
+    question:"If an aircraft starts falling before Bond jumps, what would determine whether he could catch it, and how would air resistance affect his motion?",
+    answer:"It would depend on the aircraft's and Bond's positions, velocities and accelerations, as well as the time available. Both experience gravitational acceleration, but air resistance depends on speed, shape and cross-sectional area. Streamlining can reduce drag, but it cannot guarantee that Bond could catch the aircraft."
+  },
+  {
+    film:"Die Another Day (2002)",
+    searchTerms:"James Bond 007 genetics laboratory genetic engineering",
+    age:"Upper Secondary",
+    ageLabel:"Upper Secondary (Ages 14–18 / GCSE–A-Level)",
+    subject:"Biology",
+    topic:"Genetic Engineering, DNA & Inherited Characteristics",
+    lesson:"Genetic engineering",
+    whichBit:"Genetics laboratory sequence: the film introduces genetic technology and the manipulation of inherited characteristics. Check the timestamp and the exact scene against the version you use.",
+    howItLinks:"Use the scene to discuss what genes are, how DNA carries genetic information, and what genetic engineering can and cannot achieve.",
+    misconception:"Changing or analysing DNA does not allow scientists to redesign a person instantly or precisely control every characteristic. Many human characteristics are influenced by many genes and environmental factors.",
+    question:"What is the relationship between DNA, genes and inherited characteristics, and why can't scientists simply choose or change every human characteristic?",
+    answer:"DNA is the molecule that carries genetic information, and genes are sections of DNA that contribute to the production of functional products such as proteins. Some characteristics are strongly influenced by a single gene, but many are affected by multiple genes and environmental factors. Genetic technologies have real applications, but the film exaggerates their precision and capabilities."
+  },
+  {
+    film:"Die Another Day (2002)",
+    searchTerms:"James Bond 007 laser ice palace",
+    age:"Lower Secondary",
+    ageLabel:"Lower Secondary (Ages 11–14 / KS3)",
+    subject:"Physics",
+    topic:"Light, Lasers & Straight-Line Propagation",
+    lesson:"Light travels in straight lines",
+    whichBit:"Laser scene: a laser is used as part of the film's dramatic action. Check the timestamp and exact scene against the version you use.",
+    howItLinks:"The scene can introduce lasers as concentrated beams of light and prompt discussion of how light travels and interacts with materials.",
+    misconception:"A laser is not a solid beam or an invisible cutting blade. Its effect depends on the energy delivered to a material and how that material absorbs the light; the film exaggerates the speed and ease of the effects.",
+    question:"How does a laser beam transfer energy to a material, and why would the effect depend on the material it hits?",
+    answer:"A laser produces a concentrated beam of electromagnetic radiation. A material that absorbs the light can heat up; with sufficient power and exposure it may melt, burn or vaporise. Different materials absorb and reflect different wavelengths, so the effect is not the same for every surface."
+  },
+  {
+    film:"Casino Royale (2006)",
+    searchTerms:"James Bond 007 poisoning poker heart",
+    age:"Upper Secondary",
+    ageLabel:"Upper Secondary (Ages 14–18 / GCSE–A-Level)",
+    subject:"Biology",
+    topic:"Poisons, Homeostasis & Negative Feedback",
+    lesson:"Homeostasis – negative feedback",
+    whichBit:"Poisoning scene: Bond is poisoned during the poker sequence and experiences a serious physiological reaction. Check the timestamp against the version you use.",
+    howItLinks:"The scene offers a starting point for discussing how toxins can disrupt normal body functions and how the body regulates internal conditions through homeostasis.",
+    misconception:"The body does not have a universal antidote or a single negative-feedback response that neutralises every poison. Different toxins affect different tissues and processes, and treatment depends on the substance and dose.",
+    question:"How can a poison disrupt the body's normal functioning, and how is this different from the way negative feedback helps maintain homeostasis?",
+    answer:"A poison can interfere with enzymes, receptors, nerve signalling, oxygen transport or other vital processes, depending on the substance. Negative feedback helps maintain stable internal conditions by detecting a change and triggering responses that counteract it. It does not automatically neutralise toxins; appropriate medical treatment depends on the poison involved."
+  },
+  {
+    film:"Quantum of Solace (2008)",
+    searchTerms:"James Bond 007 parachute fall air resistance",
+    age:"Lower Secondary",
+    ageLabel:"Lower Secondary (Ages 11–14 / KS3)",
+    subject:"Physics",
+    topic:"Air Resistance, Terminal Velocity & Parachutes",
+    lesson:"Air resistance",
+    whichBit:"Parachute sequence: Bond falls before opening a parachute late in the descent. Check the timestamp against the version you use.",
+    howItLinks:"A useful prompt for considering how air resistance changes with speed and how opening a parachute increases drag to slow a falling person.",
+    misconception:"Opening a parachute does not stop a person instantly. The parachute increases air resistance, producing a resultant upward force that slows the fall; whether there is enough time and height to do so safely is crucial.",
+    question:"Why does opening a parachute slow a falling person, and what factors determine whether Bond has left it too late?",
+    answer:"A parachute greatly increases the area interacting with the air and therefore increases drag. Immediately after it opens, drag can become greater than weight, producing an upward resultant force and slowing the person down. The time and height needed to slow safely depend on speed, parachute design, deployment and conditions. The scene should prompt students to question whether there is enough distance to decelerate."
+  },
+  {
+    "film": "Willy Wonka and the Chocolate Factory (1971)",
+    "searchTerms": "Willy Wonka lemonade floating burping negative feedback homeostasis",
+    "age": "Upper Secondary",
+    "ageLabel": "Upper Secondary (Ages 14–18 / GCSE–A-Level)",
+    "subject": "Biology",
+    "topic": "Homeostasis & Negative Feedback",
+    "lesson": "How does negative feedback help maintain a stable internal environment?",
+    "whichBit": "The floating lemonade scene: Charlie and Grandpa Joe drink the fizzy drink and begin floating towards the ceiling, then burp to release the gas and come back down. Check the scene and timestamp against your edition.",
+    "howItLinks": "Use the sequence as a memorable analogy for a change in the body triggering a response that counteracts that change. It can introduce the basic logic of negative feedback and the importance of restoring conditions towards a normal range.",
+    "misconception": "Negative feedback is not a conscious decision to reverse a change, and burping is not a model of hormonal control. In the body, receptors detect changes and control systems coordinate automatic responses; hormones are involved in some, but not all, feedback systems.",
+    "question": "How is the floating lemonade scene an analogy for negative feedback, and where does the analogy stop being scientifically accurate?",
+    "answer": "The scene can represent a change (floating upwards) followed by a response that counteracts it (releasing gas and descending). In the body, negative feedback detects a deviation from a normal range and triggers responses that oppose the change, helping maintain homeostasis. These responses are coordinated automatically by nervous and/or endocrine pathways; they are not usually conscious actions. Burping itself is not a biological example of hormonal negative feedback."
+  },
+  {
+    "film": "Moonraker (1979)",
+    "searchTerms": "James Bond parachute opening Jaws air resistance drag",
+    "age": "Lower Secondary",
+    "ageLabel": "Lower Secondary (Ages 11–14 / KS3)",
+    "subject": "Physics",
+    "topic": "Air Resistance, Drag & Terminal Velocity",
+    "lesson": "How does a parachute change the motion of a falling person?",
+    "whichBit": "Opening sequence: Bond is fighting Jaws during a freefall and pulls his parachute. The camera angle can make Bond appear to rise, although he is still falling while slowing down. Check the scene and timestamp against your edition.",
+    "howItLinks": "Use the sequence to explore how opening a parachute increases air resistance (drag). The change in resultant force causes downward acceleration to decrease and can cause the parachutist to decelerate before reaching a new, lower terminal velocity.",
+    "misconception": "A parachute does not make a parachutist rise. The apparent upward movement is caused by the relative motion and camera perspective; Bond is falling more slowly, not travelling upwards.",
+    "question": "Why does James Bond appear to rise when he opens his parachute, and what is actually happening to his motion?",
+    "answer": "Opening the parachute greatly increases air resistance. If drag becomes greater than weight, the resultant force acts upwards and Bond slows down while continuing to move downwards. As his speed falls, drag decreases until it balances his weight again, giving him a lower terminal velocity. The camera's movement and viewpoint create the impression that Bond is rising."
+  },
+  {
+    "film": "Superman III (1983)",
+    "searchTerms": "Superman coal mine squeezes rock diamond carbon formation",
+    "age": "Upper Secondary",
+    "ageLabel": "Upper Secondary (Ages 14–18 / GCSE–A-Level)",
+    "subject": "Chemistry",
+    "topic": "Carbon, Diamond Structure & Formation",
+    "lesson": "What are diamonds made from, and how do natural diamonds form?",
+    "whichBit": "At the coal-mining site, Superman picks up a piece of carbon-rich material and squeezes it into a diamond. Check the exact scene and timestamp against your edition.",
+    "howItLinks": "The scene provides a prompt to identify carbon as the element that makes up diamond and to compare the film's instant transformation with the geological conditions and timescales involved in natural diamond formation.",
+    "misconception": "A diamond cannot be made simply by squeezing a piece of coal by hand. Natural diamonds form deep within the Earth under very high pressures and temperatures over geological timescales; coal is not the usual source material for natural diamonds.",
+    "question": "How does this scene link to how diamonds are made: what is true about the material, and what is unrealistic about the transformation?",
+    "answer": "Diamond is a form of carbon in which each carbon atom is bonded to four others in a strong three-dimensional covalent structure. Most natural diamonds form deep in the mantle under very high pressure and temperature, then are transported towards the surface by particular volcanic rocks. Superman's instant hand-powered conversion is fictional: the required conditions and timescales are far beyond what the scene suggests."
+  },
+  {
+    "film": "Doctor Who: The Runaway Bride (2006)",
+    "searchTerms": "Doctor Who Runaway Bride asteroid gravity planet formation",
+    "age": "Upper Secondary",
+    "ageLabel": "Upper Secondary (Ages 14–18 / GCSE–A-Level)",
+    "subject": "Earth & Space",
+    "topic": "Gravity, Accretion & Planet Formation",
+    "lesson": "How does gravity help planets form?",
+    "whichBit": "The scene in which a large asteroid attracts smaller rocky bodies, bringing them together to form the Earth and other planets. Check the scene and timestamp against your edition.",
+    "howItLinks": "The sequence can introduce gravitational attraction and accretion: material in a young planetary system collides and accumulates, with gravity helping larger bodies attract and gather more material.",
+    "misconception": "Planet formation is not an instantaneous process. It takes place over millions of years, and gravity is only part of a wider process involving collisions, orbital motion, heating and the changing distribution of material in a protoplanetary disc.",
+    "question": "How does the scene model the way planets are formed, and what makes the film's version unrealistic?",
+    "answer": "Gravity attracts masses towards one another, and collisions can allow rocky and icy material to accumulate into larger bodies through accretion. As bodies grow, their gravitational influence can help them gather more material. Real planet formation occurs in a disc of gas and dust around a young star over millions of years, not in a rapid single event."
+  },
+  {
+    "film": "Doctor Who: 42 (2007)",
+    "searchTerms": "Doctor Who 42 Martha Doctor separated space sound vacuum",
+    "age": "Lower Secondary",
+    "ageLabel": "Lower Secondary (Ages 11–14 / KS3)",
+    "subject": "Physics",
+    "topic": "Sound Waves & Vacuum of Space",
+    "lesson": "Why can't sound travel through a vacuum?",
+    "whichBit": "The scene where Martha and the Doctor are separated by space and cannot hear one another. Check the exact scene and timestamp against your edition.",
+    "howItLinks": "Use the scene to distinguish sound waves, which require a material medium, from electromagnetic waves, which can travel through a vacuum.",
+    "misconception": "Being physically close does not allow sound to cross a vacuum. Sound needs particles to vibrate and transfer the disturbance; the scene's wider spacecraft survival conditions are also fictional and should not be treated as realistic.",
+    "question": "Why can't Martha hear what the Doctor is saying even though they are relatively close to one another?",
+    "answer": "Sound is a mechanical wave. It travels when particles in a medium vibrate and pass energy to neighbouring particles. A vacuum contains too few particles to transmit sound, so Martha would not hear the Doctor through the space between them. Electromagnetic waves, such as visible light and radio waves, can travel through a vacuum."
+  },
+  {
+    "film": "Doctor Who: Partners in Crime (2008)",
+    "searchTerms": "Doctor Who Partners in Crime Donna stethoscope wall sound vibrations",
+    "age": "Lower Secondary",
+    "ageLabel": "Lower Secondary (Ages 11–14 / KS3)",
+    "subject": "Physics",
+    "topic": "Sound Waves, Vibrations & Solids",
+    "lesson": "How can sound travel through a solid wall?",
+    "whichBit": "Donna and the Doctor try to communicate by mouthing words. The Doctor has previously placed a stethoscope against a wall to listen for vibrations from the adjacent room. Check the exact scene and timestamp against your edition.",
+    "howItLinks": "The scene introduces the idea that sound is produced by vibrations and can travel through solids as well as gases and liquids. A wall can transmit some vibrations to the other side.",
+    "misconception": "A stethoscope does not make speech perfectly clear through any wall. The signal is affected by the wall's material and thickness, distance, background noise and the way sound couples into the solid.",
+    "question": "What scientific principle is the Doctor trying to use when he places a stethoscope against the wall to hear the conversation in the next room?",
+    "answer": "Speech creates sound waves: vibrations in the air make the wall vibrate, and those vibrations can travel through the solid material. A stethoscope can help detect vibrations, but how clearly speech can be heard depends on the wall and surrounding conditions. The scene exaggerates how reliably a conversation could be understood."
+  },
+  {
+    "film": "Deep Impact (1998)",
+    "searchTerms": "Deep Impact asteroid ocean impact tsunami extinction displacement",
+    "age": "Upper Secondary",
+    "ageLabel": "Upper Secondary (Ages 14–18 / GCSE–A-Level)",
+    "subject": "Earth & Space",
+    "topic": "Asteroid Impacts, Displacement & Extinction",
+    "lesson": "How can a large impact cause widespread environmental change and extinction?",
+    "whichBit": "The giant asteroid strikes the sea, followed by scenes showing the resulting devastation. Check the exact scene and timestamp against your edition.",
+    "howItLinks": "Use the impact to discuss the displacement of water, the propagation of tsunami waves and the potential for a large impact to cause widespread environmental disruption. It can also connect to evidence for mass extinctions, including the end-Cretaceous extinction.",
+    "misconception": "A tsunami is not simply a normal wind-driven wave, and moving to higher ground does not guarantee safety in every setting. The film's scale and timing are dramatised; real impacts and tsunami behaviour depend on impact size, location, water depth, coast shape and other factors.",
+    "question": "Why could a large asteroid impact wipe out species across the planet, and what environmental effects might follow the collision?",
+    "answer": "A sufficiently large impact can release enormous energy, generate seismic waves and, if it occurs in or near an ocean, displace water and produce tsunami waves. Material thrown into the atmosphere can affect sunlight and climate, while fires and ecosystem disruption can damage food webs. The end-Cretaceous mass extinction is strongly linked to a large asteroid impact, alongside the wider environmental consequences that followed."
+  },
+  {
+    "film": "Armageddon (1998)",
+    "searchTerms": "Armageddon asteroid fragments atmosphere surface area rate reaction collisions",
+    "age": "Upper Secondary",
+    "ageLabel": "Upper Secondary (Ages 14–18 / GCSE–A-Level)",
+    "subject": "Chemistry",
+    "topic": "Rates of Reaction, Surface Area & Collision Theory",
+    "lesson": "How does increasing surface area affect the rate of a reaction?",
+    "whichBit": "The sequence showing many smaller asteroid fragments heading towards Earth rather than one single large object. Check the exact scene and timestamp against your edition.",
+    "howItLinks": "The scene can act as an analogy for the effect of breaking a solid reactant into smaller pieces: smaller pieces have a greater total exposed surface area, allowing more frequent collisions at the surface in a chemical reaction.",
+    "misconception": "Asteroids breaking into fragments is not itself a chemical reaction, and the analogy has limits. Smaller fragments do not necessarily all burn up in the atmosphere; whether an object survives depends on its size, composition, speed, angle and other factors.",
+    "question": "How can this scene model the effect of surface area on the rate of a chemical reaction, and where does the analogy break down?",
+    "answer": "For the same total amount of solid, breaking it into smaller pieces increases the total surface area exposed. This allows more reactant particles to be available at the surface, increasing the frequency of successful collisions and usually increasing the reaction rate. The asteroid sequence is only an analogy: fragmenting space rocks is not the same process as a chemical reaction, and atmospheric survival depends on several physical factors."
+  },
+  {
+    "film": "Moonraker (1979)",
+    "searchTerms": "James Bond Moonraker globes pulled into Earth gravity mass distance",
+    "age": "Lower Secondary",
+    "ageLabel": "Lower Secondary (Ages 11–14 / KS3)",
+    "subject": "Physics",
+    "topic": "Gravity, Mass & Distance",
+    "lesson": "What factors affect the strength of gravitational attraction?",
+    "whichBit": "The scene where globes are pulled towards the Earth and Bond has to shoot them down. Check the exact scene and timestamp against your edition.",
+    "howItLinks": "The scene provides a visual prompt for gravitational attraction between masses. Students can consider why the Earth attracts smaller objects and how gravitational force depends on the masses involved and the distance between their centres.",
+    "misconception": "The scene's threat should not be accepted literally. Small objects entering Earth's atmosphere may heat up, fragment or burn, depending on their size, composition, speed and trajectory; the outcome is not guaranteed, and any carried substance would raise separate questions.",
+    "question": "How does this scene show what factors affect gravity, and what might happen to the globes as they enter Earth's atmosphere?",
+    "answer": "Every object with mass attracts every other object with mass. The gravitational force increases with the masses involved and decreases as the distance between their centres increases. Earth's large mass gives it a strong gravitational attraction. Whether the globes would burn up or reach the surface depends on their size, composition, speed and trajectory; the film's scenario is fictional."
+  }
+  ,{
+    film: "Indiana Jones and the Kingdom of the Crystal Skull (2008)",
+    age: "Upper Secondary",
+    ageLabel: "Upper Secondary (Ages 14–18 / GCSE–A-Level)",
+    subject: "Physics",
+    topic: "Nuclear Fission, Nuclear Energy & Radiation",
+    lesson: "Could a refrigerator protect someone from a nuclear explosion?",
+    whichBit: "The ‘nuke the fridge’ sequence: Indiana Jones reaches the test-site town of Nuketown and climbs inside a refrigerator as a nuclear test takes place. The blast destroys a nearby car and throws the refrigerator a great distance. Check the exact timestamp against your edition.",
+    howItLinks: "A memorable way into nuclear fission and the energy released by a nuclear weapon. Fission occurs when a heavy nucleus, such as uranium-235 or plutonium-239, splits; this can release energy and neutrons that trigger further fissions in a chain reaction. The scene also lets students distinguish the hazards of a nuclear detonation: blast pressure, intense thermal radiation, prompt ionising radiation and radioactive fallout.",
+    misconception: "The scene can leave students thinking that a lead-lined refrigerator would protect someone from a nearby nuclear explosion. Indiana closes the fridge door as the words “lead-lined” are visible, so the film explicitly presents lead lining as part of the proposed protection. Lead can reduce exposure to penetrating gamma radiation when there is sufficient shielding, but it does not protect against the blast wave or intense heat. The refrigerator being hurled through the air, alongside the destruction of the nearby car, makes Indiana’s survival especially implausible: the acceleration, impact, debris, heat and radiation would all pose serious dangers. The scene is Hollywood fiction, not a realistic survival method.",
+    question: "Why does Indiana Jones hide in the lead-lined refrigerator? What does the lead protect him from—and would it make him safe from the nuclear explosion, especially when the blast destroys a nearby car and throws the fridge through the air?",
+    answer: "Indiana hides because the refrigerator is explicitly identified as lead-lined. Lead is used as radiation shielding because it can attenuate penetrating gamma radiation, provided there is enough material. However, shielding from radiation is not the same as protection from a nuclear explosion: the fridge would not protect him from the blast wave, extreme heat or the violent acceleration and impact as it is thrown. Nuclear fission is the splitting of a heavy atomic nucleus; in a weapon, a very rapid chain reaction releases enormous energy. A nuclear detonation produces several hazards, including blast pressure, thermal radiation, prompt ionising radiation and radioactive fallout. Given the nearby destruction and the refrigerator’s flight and impact, Indiana’s survival is not physically plausible."
+  },
+
+  {
+    film:"2001: A Space Odyssey (1968)",
+    searchTerms:"artificial gravity rotating space station circular motion gravity acceleration centripetal force",
+    age:"Upper Secondary",
+    ageLabel:"Upper Secondary (Ages 14–18 / GCSE enrichment)",
+    subject:"Physics",
+    topic:"Gravity, Circular Motion & Artificial Gravity",
+    lesson:"Can rotation create artificial gravity?",
+    whichBit:"Rotating space-station sequence: the camera follows the rotating structure and astronauts moving around its interior. Locate the docking/rotation sequence in your edition; no exact timecode supplied.",
+    howItLinks:"A strong visual model for discussing how a rotating habitat could provide centripetal acceleration and why occupants appear to experience a force towards the outer rim. Students can identify the rotation axis, radius and direction of motion.",
+    misconception:"Rotation does not create a new gravitational field. The apparent weight is associated with the contact force from the rotating floor providing the centripetal force. The effect varies with radius and rotation rate; the film's design is an idealised model.",
+    question:"Why do astronauts appear to have weight while walking around the inside of a rotating space station, and what would happen if the station stopped rotating?",
+    answer:"The floor pushes on the astronauts towards the centre of the circular path, providing the centripetal force needed for circular motion. The astronauts experience the floor's contact force as apparent weight. If rotation stopped, that contact force would no longer provide centripetal acceleration and they would no longer be held against the outer floor. This is a model for discussion, not evidence that rotation produces gravity."
+  },
+  {
+    film:"Honey, I Shrunk the Kids (1989)",
+    searchTerms:"torque moments levers circular motion projectile motion mechanics",
+    age:"Lower Secondary",
+    ageLabel:"Lower Secondary (Ages 11–14 / KS3)",
+    subject:"Physics",
+    topic:"Moments, Torque & Projectile Motion",
+    lesson:"How can a small force create a turning effect?",
+    whichBit:"Backyard adventure sequence involving the children navigating oversized objects and moving through the garden. The Physics Well identifies this as a prompt for balanced and unbalanced torque, circular motion and projectile motion; locate the precise extract in your copy.",
+    howItLinks:"Use the exaggerated scale to ask students to identify pivots, forces and turning effects, then consider how an object's path changes when it is launched or falls.",
+    misconception:"A turning effect depends on both the force and its perpendicular distance from the pivot. The film's scale changes are fictional and should not be treated as a quantitatively accurate model of how objects behave when miniaturised.",
+    question:"Where is the pivot, what force is acting, and how could changing the distance from the pivot alter the turning effect?",
+    answer:"The moment of a force depends on the force multiplied by its perpendicular distance from the pivot. Increasing either the force or its distance from the pivot increases the moment. Students should identify the pivot and force direction before deciding whether the object turns clockwise or anticlockwise."
+  },
+  {
+    film:"The Truman Show (1998)",
+    searchTerms:"Moon phases lunar phases astronomy Earth Moon Sun orbit illumination",
+    age:"Lower Secondary",
+    ageLabel:"Lower Secondary (Ages 11–14 / KS3 enrichment)",
+    subject:"Earth & Space",
+    topic:"The Moon, Orbits & Lunar Phases",
+    lesson:"What phase should the Moon be in?",
+    whichBit:"The moonlight/lighting sequence that prompts Truman to question the artificial sky. The Physics Well suggests checking whether the visible lunar phase matches the date and time represented in the scene. Locate the exact moment in your edition.",
+    howItLinks:"A useful visual prompt for modelling the relative positions of the Sun, Earth and Moon and explaining why the Moon's appearance changes during its orbit.",
+    misconception:"The phases of the Moon are not caused by Earth's shadow; that is the explanation for a lunar eclipse. The phase depends on how much of the Moon's sunlit half is visible from Earth.",
+    question:"If the Moon is at this phase, where must the Sun, Earth and Moon be positioned relative to one another?",
+    answer:"The Sun always illuminates approximately half of the Moon. As the Moon orbits Earth, we see different proportions of its illuminated half, producing the phases. Students should draw the Sun–Earth–Moon positions and distinguish lunar phases from an eclipse."
+  },
+  {
+    film:"A Christmas Story (1983)",
+    searchTerms:"thermal conduction heat transfer temperature metals insulation materials",
+    age:"Lower Secondary",
+    ageLabel:"Lower Secondary (Ages 11–14 / KS3)",
+    subject:"Physics",
+    topic:"Thermal Conductivity & Energy Transfer",
+    lesson:"Why does a tongue stick to a cold metal object?",
+    whichBit:"The flagpole scene in which a child’s tongue sticks to the cold metal pole. The Physics Well suggests comparing metal with a wooden pole and asking whether the metal is actually colder than the surrounding air. Check the extract for classroom suitability.",
+    howItLinks:"Introduces thermal energy transfer by conduction and the different rates at which materials transfer energy. It can lead into comparing thermal conductors and insulators.",
+    misconception:"Metal can feel colder than wood at the same temperature because it conducts thermal energy away from skin more quickly. It is not necessarily at a lower temperature.",
+    question:"If a metal pole and a wooden pole have been outside together, why might the metal feel colder even if both are at the same temperature?",
+    answer:"Metal is a better thermal conductor than wood. When skin touches the metal, thermal energy is transferred away from the skin more quickly, so it feels colder. The sensation depends on the rate of energy transfer, not just the object's temperature."
+  },
+  {
+    film:"National Lampoon’s Christmas Vacation (1989)",
+    searchTerms:"electricity circuits complete circuit current electrical energy power energy bills",
+    age:"Lower Secondary",
+    ageLabel:"Lower Secondary (Ages 11–14 / KS3; teacher preview)",
+    subject:"Physics",
+    topic:"Electrical Circuits, Power & Energy Use",
+    lesson:"How much energy do the Christmas lights use?",
+    whichBit:"The house-lighting sequence, including the moment the large display finally illuminates. The Physics Well suggests using the electricity-meter shot to estimate the cost of running the lights; locate the relevant section and check the version you use.",
+    howItLinks:"Connects complete circuits and electrical power to energy use in the home. For older pupils, students can estimate energy transferred using power and time, then calculate an illustrative cost using a current electricity tariff.",
+    misconception:"A large number of lights does not by itself tell us the energy used. Energy depends on the power rating of the lights and how long they are switched on. Modern LED lights can use much less power than older incandescent bulbs.",
+    question:"What information would you need to estimate the energy used by the Christmas lights and the cost of running them?",
+    answer:"You need the total power of the lights and the time they are switched on. Energy transferred in kilowatt-hours is power in kilowatts multiplied by time in hours. Cost is the energy used multiplied by the tariff per kilowatt-hour. The film's meter reading and prices should not be treated as current values."
+  },
+  {
+    film:"Contact (1997)",
+    searchTerms:"radio waves electromagnetic waves communication signal space speed light distance time",
+    age:"Upper Secondary",
+    ageLabel:"Upper Secondary (Ages 14–18 / GCSE)",
+    subject:"Physics",
+    topic:"Radio Waves, Electromagnetic Waves & Space",
+    lesson:"How far have Earth's radio signals travelled?",
+    whichBit:"The sequence visualising radio and television broadcasts spreading outwards from Earth into space. The Physics Well notes that the film gets the scale wrong; use the scene as a prompt to estimate signal travel time and distance, not as a reliable scale model.",
+    howItLinks:"Links electromagnetic waves to communication and the finite speed of light. Students can estimate how far a signal travels in a given time using distance = speed × time.",
+    misconception:"Radio waves do not carry sound through space. They are electromagnetic waves that can travel through a vacuum; a receiver converts the signal into an electrical output that can then be turned into sound or images.",
+    question:"If a radio signal has travelled for 10 years through space, approximately how far has it travelled, and why can it travel through a vacuum?",
+    answer:"Radio waves are electromagnetic waves and travel through a vacuum at approximately 3.0 × 10⁸ m/s. Distance can be estimated using distance = speed × time. Ten years of travel corresponds to about ten light-years. The film's visual distance scale is not accurate, so students should calculate rather than copy it."
+  },
+  {
+    film:"Mission to Mars (2000)",
+    searchTerms:"rotating space station artificial gravity circular motion centripetal acceleration",
+    age:"Upper Secondary",
+    ageLabel:"Upper Secondary (Ages 14–18 / GCSE enrichment)",
+    subject:"Physics",
+    topic:"Circular Motion & Artificial Gravity",
+    lesson:"How could a rotating spacecraft simulate gravity?",
+    whichBit:"The rotating habitat sequence: astronauts move through the rotating section and then into a non-rotating part of the spacecraft. The Physics Well suggests estimating the radius and rotation period; locate the sequence in your edition.",
+    howItLinks:"A visual context for circular motion and the idea that rotation can provide centripetal acceleration. Students can compare the apparent weight in rotating and non-rotating sections.",
+    misconception:"The rotation does not generate Earth's gravitational field. The apparent weight comes from the contact force exerted by the floor as it keeps occupants moving in a circle. The film's design is an idealised representation.",
+    question:"What would happen to an astronaut's apparent weight when moving from the rotating section of the spacecraft into the non-rotating section?",
+    answer:"In the rotating section, the floor exerts a contact force that provides the centripetal force needed for circular motion, creating an apparent sense of weight. In the non-rotating section, that floor force is absent in the same way, so astronauts would float unless another force acted on them."
+  },
+
+  {
+    film:"Outbreak (1995)",
+    searchTerms:"infection infectious disease pathogens transmission communicable disease spread contact droplets fomites biology",
+    age:"Upper Secondary",
+    ageLabel:"Upper Secondary (Ages 14–18 / GCSE)",
+    subject:"Biology",
+    topic:"Infection, Disease & Transmission",
+    lesson:"How can one infected person pass a pathogen to someone else?",
+    whichBit:"Airport and flight sequence (~00:34:57–00:38:12): Jimbo is visibly unwell while travelling, then kisses his girlfriend Alice at the airport. The sequence follows the chain of infection and shows how close contact can expose another person. The cited scene guide places this sequence in this time range; check it against your edition before teaching.",
+    howItLinks:"Use the story to introduce communicable disease and routes of transmission. Ask students to distinguish direct contact (including kissing and exchange of saliva/respiratory secretions) from indirect transmission via contaminated objects or surfaces (fomites). Link the discussion to how infection risk can be reduced through hygiene, appropriate isolation and vaccination where available. The film's fictional Motaba virus should be treated as a narrative device, not a model of a real pathogen.",
+    misconception:"A person who looks ill is not necessarily infectious in every interaction, and touching any object an infected person has touched does not automatically cause infection. Transmission depends on the pathogen, how it leaves and enters the body, its survival outside the host, and the dose. The film's dramatic chain of infection should not be taken as proof that every route shown is equally likely.",
+    question:"Jimbo knows he feels ill, but still kisses Alice. What would need to happen for a pathogen to pass from one person to another? Which moments suggest direct transmission, and what evidence would you need before concluding that a surface was responsible?",
+    answer:"A pathogen must leave an infected source and reach a susceptible person by a route that allows infection. Kissing can involve close contact and exchange of saliva or respiratory secretions. Indirect transmission via a contaminated surface is possible for some pathogens, but it depends on the organism surviving on that surface and then reaching a suitable entry point, often via hands touching the eyes, nose or mouth. Students should distinguish what the scene shows from what it merely suggests. The film's Motaba virus is fictional, and its behaviour is not a reliable account of a real disease.",
+    timestampStatus:"Scene guide reference: 00:34:57–00:38:12; verify against your edition."
+  },
+  {
+    film:"The Day After Tomorrow (2004)",
+    searchTerms:"tsunami storm surge flooding extreme weather climate ocean wave atmosphere geography biology ecosystems",
+    age:"Upper Secondary",
+    ageLabel:"Upper Secondary (Ages 14–18 / GCSE)",
+    subject:"Physics",
+    topic:"Waves, Oceans & Extreme Weather",
+    lesson:"Is the giant wave in New York a tsunami, a storm surge, or something else?",
+    whichBit:"New York flooding sequence: the enormous wall of water surges through Manhattan, flooding streets and overwhelming buildings. Locate the approach and impact of the wave; check the timestamp against your edition rather than relying on an unverified time.",
+    howItLinks:"A gripping entry point for discussing ocean waves, coastal flooding and the difference between a tsunami and a storm surge. Students can use the scene to ask what could generate such a wave, how water moves into a city, and what evidence scientists would use to assess the risk. It also opens a discussion about how films compress and exaggerate environmental processes to create drama.",
+    misconception:"A storm surge is not normally a single towering wall of water. It is an abnormal rise in sea level, driven mainly by strong winds and low atmospheric pressure, developing over hours. A tsunami is a series of long waves usually caused by sudden displacement of water, commonly by an undersea earthquake or landslide. The film's Manhattan wave is described by ocean scientists as more like a tsunami than a realistic storm surge; the movie's wider climate scenario is highly exaggerated.",
+    question:"The wave looks like a moving wall of water. What could create a wave on this scale, and how would you decide whether the event is a tsunami or a storm surge? What details in the scene make it exciting cinema but questionable science?",
+    answer:"A tsunami is usually generated by sudden displacement of a large volume of water, for example by an undersea earthquake or submarine landslide. A storm surge is a rise in coastal sea level caused mainly by storm winds pushing water towards the coast, with low pressure contributing. It generally develops over a longer period rather than arriving as one enormous breaking wave. The New York scene is not a realistic depiction of a storm surge: ocean scientists note that the film's wave resembles a tsunami, while the film's proposed mechanism and rapid climate changes are not realistic.",
+    timestampStatus:"Scene locator only; no verified timestamp supplied."
+  },
+  {
+    film:"Gremlins (1984)",
+    age:"Lower Secondary",
+    ageLabel:"Lower Secondary (Ages 11–14 / KS3)",
+    subject:"Biology",
+    topic:"Photosynthesis & Plant Nutrition",
+    searchTerms:"photosynthesis plants raw materials water carbon dioxide glucose oxygen light energy chlorophyll",
+    lesson:"What are the raw materials plants need for photosynthesis?",
+    sceneKey:"gremlins-gizmo-water",
+    applicationType:"Unexpected connection",
+    whichBit:"The first water scene: water from a small container is spilt onto Gizmo and new Mogwai emerge from his back. Use the same short extract as the existing Chemistry starter; check the exact in/out points against your edition.",
+    howItLinks:"Ask the question before showing the scene: “What does this have to do with photosynthesis?” Students need to retrieve that water is one of the raw materials plants use, alongside carbon dioxide, to make glucose using light energy. This is an unexpected retrieval connection: the scene does not depict photosynthesis, but the water provides the prompt for recalling a key requirement.",
+    analogy:"The useful link is the presence of water as a necessary input, not a biological analogy between Mogwai reproduction and photosynthesis. Make that distinction explicit.",
+    misconception:"Water alone does not make photosynthesis happen. Plants also need carbon dioxide and light energy; chlorophyll absorbs the light. Water is a raw material, not the plant's food, and plants do not obtain their food by absorbing soil.",
+    question:"What does this scene have to do with photosynthesis?",
+    answer:"The water spilled on Gizmo prompts us to recall that water is one of the raw materials needed for photosynthesis. Plants use light energy to convert carbon dioxide and water into glucose, releasing oxygen. The scene is only a retrieval prompt: it is not showing photosynthesis or a real biological process.",
+    timestampStatus:"Scene locator only; reuse the existing Gremlins scene and verify the extract against your edition."
+  },
+  {
+    film:"Fantastic Voyage (1966)",
+    age:"Lower Secondary",
+    ageLabel:"Lower Secondary (Ages 11–14 / KS3)",
+    subject:"Biology",
+    topic:"Circulation, Blood & Body Defences",
+    lesson:"How does the circulatory system transport substances around the body?",
+    sceneKey:"fantastic-voyage-bloodstream",
+    applicationType:"Analogy",
+    whichBit:"The miniaturised crew's journey through the blood vessels, particularly the sequence showing blood cells and the body's internal environment. Locate the shortest extract that clearly shows their movement through the circulation; no verified timecode supplied.",
+    howItLinks:"Use the journey as a visual prompt for the transport role of the circulatory system. Blood carries oxygen from the lungs and absorbed nutrients from the digestive system to body cells, and transports carbon dioxide and other waste products away. The scene can also introduce the idea that blood contains different components with different functions.",
+    analogy:"The miniature vessel journey helps pupils picture a route through an otherwise hidden system. The crew are not literal passengers in blood, and the scale, movement and events are fictional.",
+    misconception:"Blood is not simply a red liquid carrying oxygen. Plasma transports dissolved substances; red blood cells carry most oxygen using haemoglobin; white blood cells contribute to defence; and platelets help blood clot. The heart pumps blood through vessels rather than blood moving around the body by itself.",
+    question:"If the crew are travelling through the bloodstream, what useful substances would they encounter being transported, and what would the blood be carrying away?",
+    answer:"Blood transports oxygen from the lungs and nutrients absorbed from the small intestine to cells. It carries carbon dioxide from cells towards the lungs and other waste products to organs such as the kidneys. Red blood cells, plasma, white blood cells and platelets have different roles. The film's miniature journey is a fictional visualisation, not a literal account of circulation.",
+    timestampStatus:"Scene to locate; no verified timestamp supplied."
+  },
+  {
+    film:"Contagion (2011)",
+    age:"Upper Secondary",
+    ageLabel:"Upper Secondary (Ages 14–18 / GCSE)",
+    subject:"Biology",
+    topic:"Pathogens, Transmission & Infection",
+    lesson:"How can an infectious disease spread through a population?",
+    sceneKey:"contagion-transmission-montage",
+    applicationType:"Direct science with critical evaluation",
+    whichBit:"The early transmission montage showing everyday contacts and shared surfaces as the infection spreads between people. Select a short sequence that makes the chain of transmission visible; check suitability and exact boundaries in your authorised edition.",
+    howItLinks:"Use the sequence to introduce pathogens and routes of transmission. Ask pupils to trace how an infectious agent could pass from an infected person to another person, including via droplets, direct contact or contaminated surfaces, depending on the pathogen. This can lead into breaking chains of infection through hygiene, isolation, vaccination and public-health measures.",
+    analogy:"The montage compresses many linked events into a rapid visual chain. It helps pupils see how individual contacts can connect into population-level spread, but it is not a quantitative model of how quickly every infection spreads.",
+    misconception:"Not all pathogens spread in the same way, and touching a surface does not automatically cause infection. Transmission depends on the pathogen, route of entry, infectious dose, survival outside the body and the behaviour and susceptibility of people involved. Antibiotics do not treat viral infections.",
+    question:"Choose one moment in this sequence: what would have to happen for the pathogen to pass from one person to the next, and where could that chain be interrupted?",
+    answer:"A pathogen must leave an infected source, reach another person by a route through which it can enter the body, and establish an infection. The route varies: some pathogens spread through respiratory particles, some through direct contact or contaminated objects, and others by different routes. Hand hygiene, appropriate respiratory precautions, vaccination and isolation where appropriate can reduce transmission. The film dramatises spread; real transmission depends on the particular pathogen and circumstances.",
+    timestampStatus:"Scene to locate; no verified timestamp supplied."
+  }
+
+];
+
+// Teacher-focused search vocabulary: curated science concepts, not incidental prose.
+var CURATED_SEARCH_TERMS = [
+  'photosynthesis plant plants sunlight light water nutrients minerals habitats ecosystems biodiversity food chains recycling waste',
+  'forces force motion movement robotics robots magnets magnetic attraction materials structures engineering',
+  'metals metal materials properties magnetic magnetism iron steel aluminium aluminum conductors',
+  'electromagnets electromagnet magnetic fields magnetic field electric current coils core iron steel',
+  'DNA genes genetics inheritance inherited characteristics chromosomes cells fossils extinction amber evolution',
+  'sound sounds sound waves wave vibration vibrations mechanical waves vacuum space medium particles',
+  'Earth layers crust mantle outer core inner core magnetic field magnetosphere convection seismic waves',
+  'genetics genetic screening genes DNA inheritance inherited characteristics variation bioethics',
+  'chemical reactions reaction combustion hydrazine hydrogen oxygen water balancing equations stoichiometry catalyst catalysts exothermic energy conservation mass',
+  'rate rates of reaction rate of reactions rates of reactions reaction rate reaction rates collision theory particles collisions temperature concentration surface area catalysts activation energy',
+  'Spider-Man Spiderman nuclear fusion fusion temperature particles kinetic energy rate rates of reaction rate of reactions reaction rates',
+  'rate rates of reaction rate of reactions rates of reactions reaction rate reaction rates collision theory concentration solutions particles collisions',
+  'rate rates of reaction rate of reactions rates of reactions reaction rate reaction rates collision theory concentration solutions particles collisions',
+  'light laser lasers beams reflection absorption straight lines propagation',
+  'electricity electric current circuits complete circuit electrical safety conductors insulators',
+  'electricity electrical conductivity conductors insulators ions dissolved salts water electrical safety',
+  'electromagnets electromagnet magnetic fields magnetic field electric current coil steel iron',
+  'forces thrust propulsion Newton third law action reaction rocket jetpack',
+  'momentum conservation of momentum impulse collisions bobsleigh',
+  'magnetism magnets magnetic materials electromagnets magnetic fields',
+  'friction air resistance drag pressure forces parachute skis',
+  'electromagnets electromagnet magnetic materials magnetic fields magnetic force',
+  'terminal velocity air resistance drag parachute falling forces weight',
+  'kinetic energy circular motion centripetal force acceleration g force g-force',
+  'gravitational potential energy gravitational energy energy transfers work done height',
+  'pressure gas pressure gases gas laws decompression pressure changes human body',
+  'gravitational potential energy gravitational energy kinetic energy energy transfers bungee jump elastic potential energy',
+  'forces air resistance drag streamlining gravity acceleration motion',
+  'genetic engineering DNA genes genetics inherited characteristics genome',
+  'light lasers laser electromagnetic radiation straight line propagation reflection absorption',
+  'poisons poisoning homeostasis negative feedback circulation biology',
+  'air resistance drag parachutes parachute terminal velocity falling forces',
+  'homeostasis negative feedback internal environment regulation control systems',
+  'air resistance drag parachute terminal velocity falling forces weight',
+  'carbon diamond diamonds structure covalent bonding elements pressure temperature geology',
+  'gravity gravitational attraction accretion planet formation planets mass orbit',
+  'sound sounds sound waves wave vibrations mechanical waves vacuum space medium particles',
+  'sound sounds sound waves wave vibrations solids solid materials transmission stethoscope',
+  'asteroid impact impacts tsunami tsunamis displacement extinction mass extinction environment ecosystems climate',
+  'rate rates of reaction rate of reactions rates of reactions reaction rate reaction rates surface area collision theory particles collisions',
+  'gravity gravitational attraction mass masses distance inverse square law',
+  'Indiana Jones Kingdom Crystal Skull nuke the fridge refrigerator fridge nuclear fission fission nuclear energy nuclear power nuclear reactor nuclear reactors nuclear weapon nuclear weapons nuclear bomb atomic bomb chain reaction uranium plutonium neutron neutrons ionising radiation ionizing radiation gamma radiation gamma rays radioactive fallout radiation shielding lead shielding lead lined lead-lined blast wave thermal radiation nuclear test'
+];
+STARTER_CLIPS.forEach(function(clip, index) { if (!clip.searchTerms) clip.searchTerms = CURATED_SEARCH_TERMS[index] || ""; });
+// Additional teacher search vocabulary: related terms and common classroom wording.
+var EXTRA_SEARCH_TERMS = {
+  "WALL-E (2008)":"environment pollution rubbish waste recycling litter landfill sustainability seedlings oxygen plants habitats biodiversity ecosystems materials sorting",
+  "Big Hero 6 (2014)":"robots robotics engineering design structures building materials forces push pull movement magnets magnetic attraction technology",
+  "The Iron Giant (1999)":"atoms particles metals metal iron steel aluminium aluminum magnet magnetic materials conductors properties strength hardness",
+  "Spider-Man 2 (2004)":"atoms atomic nuclei nucleus particles subatomic particles kinetic energy temperature heat collisions collision theory frequency activation energy reaction rate rates of reaction nuclear fusion",
+  "Star Wars: Episode V – The Empire Strikes Back (1980)":"atoms particles collisions collision theory temperature speed kinetic energy concentration surface area reaction rates",
+  "A Christmas Story (1983)":"heat thermal energy transfer thermal conductor thermal insulator conductivity materials metal wood temperature",
+  "Fantastic Voyage (1966)":"blood circulation circulatory system heart vessels blood cells oxygen glucose nutrients carbon dioxide respiration transport"
+};
+STARTER_CLIPS.forEach(function(clip) {
+  var extra = EXTRA_SEARCH_TERMS[clip.film];
+  if (extra) clip.searchTerms = (clip.searchTerms || "") + " " + extra;
+});
+
+var grid = document.getElementById("cardsGrid");
+var searchInput = document.getElementById("searchInput");
+var ageFilter = document.getElementById("ageFilter");
+var subjectFilter = document.getElementById("subjectFilter");
+var topicFilter = document.getElementById("topicFilter");
+var filmFilter = document.getElementById("filmFilter");
+var resultsCount = document.getElementById("resultsCount");
+
+// Normalise punctuation and simple singular/plural forms so searches such as
+// "rate" and "rates", or "reaction" and "reactions", find the same clips.
+function normaliseSearchText(value) {
+  return value.toLowerCase()
+    // Treat the common editorial shorthand "rate(s)" as "rate".
+    .replace(/\(\s*s\s*\)/g, "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map(function(word) {
+      // Explicit exceptions prevent damaging words such as gas, physics and species.
+      if (word === "gases") return "gas";
+      if (["gas", "physics", "news", "series", "species", "glass", "class", "mass"].indexOf(word) !== -1) return word;
+      if (word.length > 4 && word.slice(-3) === "ies") return word.slice(0, -3) + "y";
+      if (word.length > 5 && word.slice(-4) === "sses") return word.slice(0, -2);
+      if (word.length > 4 && /(ches|shes|xes|zes)$/.test(word)) return word.slice(0, -2);
+      if (word.length > 3 && word.slice(-1) === "s" && word.slice(-2) !== "ss") return word.slice(0, -1);
+      return word;
+    })
+    .join(" ");
+}
+
+function escapeHTML(value) {
+  return String(value == null ? "" : value).replace(/[&<>"']/g, function(ch) {
+    return ({"&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&#39;"})[ch];
+  });
+}
+
+function getTimestampLabel(item) {
+  if (item.timestampStatus) return item.timestampStatus;
+  if (/\d{1,2}:\d{2}/.test(item.whichBit || "")) return "Provisional timing in scene description; check against your edition. No edition-level verification recorded.";
+  return "Scene to locate; no verified timestamp supplied.";
+}
+
+var lastProjectButton = null;
+
+function populateDiscoveryFilters() {
+  var topics = Array.from(new Set(STARTER_CLIPS.map(function(item) { return item.topic; }).filter(Boolean)))
+    .sort(function(a, b) { return a.localeCompare(b); });
+  var films = Array.from(new Set(STARTER_CLIPS.map(function(item) { return item.film; }).filter(Boolean)))
+    .sort(function(a, b) { return a.localeCompare(b); });
+
+  topics.forEach(function(topic) {
+    var option = document.createElement("option");
+    option.value = topic;
+    option.textContent = topic;
+    topicFilter.appendChild(option);
+  });
+  films.forEach(function(film) {
+    var option = document.createElement("option");
+    option.value = film;
+    option.textContent = film;
+    filmFilter.appendChild(option);
+  });
+}
+
+function renderCards() {
+  var q = normaliseSearchText(searchInput.value);
+  var queryWords = q ? q.split(" ") : [];
+  var a = ageFilter.value;
+  var s = subjectFilter.value;
+  var t = topicFilter.value;
+  var f = filmFilter.value;
+  var filtered = [];
+  for (var idx = 0; idx < STARTER_CLIPS.length; idx++) {
+    var item = STARTER_CLIPS[idx];
+    var matchesAge = (a === "All" || item.age === a);
+    var matchesSub = (s === "All" || item.subject === s);
+    var matchesTopic = (t === "All" || item.topic === t);
+    var matchesFilm = (f === "All" || item.film === f);
+    // Search only fields that identify what the clip is about.
+    // Do not search incidental wording in scene descriptions, explanations,
+    // misconception alerts, classroom questions or suggested answers.
+    // This prevents a clip such as the GoldenEye bungee jump appearing for
+    // "sound" merely because its answer mentions sound in passing.
+    var coreText = [item.topic || "", item.lesson || ""].join(" ");
+    var searchableText = [item.film, item.searchTerms || "", coreText].join(" ");
+    var searchableWords = normaliseSearchText(searchableText).split(/\s+/).filter(Boolean);
+    var coreWords = normaliseSearchText(coreText).split(/\s+/).filter(Boolean);
+    // Match exact words and useful word-family prefixes.
+    var matchesQ = queryWords.every(function(word) {
+      return searchableWords.some(function(token) {
+        return token === word || (word.length >= 4 && token.indexOf(word) === 0);
+      });
+    });
+    // Tier 1: the films explicitly discussed in Atherton & King's published
+    // rate-of-reaction research, for their relevant Chemistry cards.
+    var researchLinked = item.subject === "Chemistry" &&
+      ["Star Wars: Episode V – The Empire Strikes Back (1980)", "Gremlins (1984)", "Spider-Man 2 (2004)"].indexOf(item.film) !== -1 &&
+      /rates? of reaction|collision theory/i.test((item.topic || "") + " " + (item.lesson || ""));
+    var coreMatchCount = queryWords.filter(function(word) {
+      return coreWords.some(function(token) { return token === word || (word.length >= 4 && token.indexOf(word) === 0); });
+    }).length;
+    var tier = researchLinked && coreMatchCount > 0 ? 1 : (coreMatchCount === queryWords.length && queryWords.length ? 2 : 3);
+    var relevanceScore = (tier === 1 ? 10000 : tier === 2 ? 1000 : 0) + coreMatchCount * 20;
+    if (matchesAge && matchesSub && matchesTopic && matchesFilm && matchesQ) {
+      if (queryWords.length) {
+        item._searchTier = tier;
+        item._searchScore = relevanceScore;
+      }
+      filtered.push(item);
+    }
+  }
+  if (queryWords.length) {
+    filtered.sort(function(x, y) { return (y._searchScore || 0) - (x._searchScore || 0); });
+  }
+  resultsCount.textContent = "Showing " + filtered.length + " starter " + (filtered.length === 1 ? "clip" : "clips");
+  if (filtered.length === 0) {
+    grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:2rem;color:#64748b;">No starter clips match that filter yet.</p>';
+    return;
+  }
+  var html = "";
+  for (var j = 0; j < filtered.length; j++) {
+    var c = filtered[j];
+    html += '<article class="card"><div>' +
+      '<div class="tags"><span class="tag">' + escapeHTML(c.subject) + '</span><span class="tag age">' + escapeHTML(c.ageLabel) + '</span>' + (c.applicationType ? '<span class="tag application">' + escapeHTML(c.applicationType) + '</span>' : '') + (queryWords.length && c._searchTier === 1 ? '<span class="tag">Research-linked example</span>' : '') + '</div>' +
+      '<h2>' + escapeHTML(c.film) + '</h2>' +
+      '<div class="topic-line">' + escapeHTML(c.topic) + '</div>' +
+      (c.lesson ? '<div class="section-block"><span class="section-label">Suggested science lesson</span>' + escapeHTML(c.lesson) + '</div>' : '') +
+      '<div class="section-block"><span class="section-label">Scene to locate</span>' + escapeHTML(c.whichBit) + '<div class="timestamp-note ' + (/locate/i.test(getTimestampLabel(c)) ? 'status-locate' : 'status-provisional') + '"><strong>Timing status:</strong> ' + escapeHTML(getTimestampLabel(c)) + '</div></div>' +
+            '<details class="teacher-notes"><summary>Teacher notes: science link, analogy and misconception</summary>' +
+      '<div class="section-block"><span class="section-label">How It Links to the Science</span>' + escapeHTML(c.howItLinks) + '</div>' +
+      (c.analogy ? '<div class="section-block"><span class="section-label">Analogy / teaching connection</span>' + escapeHTML(c.analogy) + '</div>' : '') +
+      (c.curriculumLink ? '<div class="curriculum-link"><strong>National Curriculum connection</strong><br>' + escapeHTML(c.curriculumLink) + '</div>' : '') +
+      (c.researchNote ? '<div class="section-block"><span class="section-label">Connection to the published research</span>' + escapeHTML(c.researchNote) + '</div>' : '') +
+      '<div class="misconception-box"><strong>Possible misconception to address</strong>' + escapeHTML(c.misconception) + '</div>' +
+      '</details>' +
+      '</div><div>' +
+      '<div class="question-box"><strong>Focus question to frame the viewing</strong>"' + escapeHTML(c.question) + '"' + (c.followUpQuestion ? '<div class="follow-up-question"><strong>Deepen understanding</strong>"' + escapeHTML(c.followUpQuestion) + '"</div>' : '') + '</div>' +
+      '<details class="answer-box"><summary>Reveal suggested answer</summary><p>' + escapeHTML(c.answer || "A suggested answer has not yet been added for this starter.") + '</p></details>' +
+      '<button class="project-btn" data-index="' + j + '">Project Question Full-Screen</button>' +
+      '</div></article>';
+  }
+  grid.innerHTML = html;
+  var btns = grid.querySelectorAll(".project-btn");
+  for (var k = 0; k < btns.length; k++) {
+    (function(clip) {
+      btns[k].addEventListener("click", function() {
+        openWhiteboardModal(this, clip);
+      });
+    })(filtered[k]);
+  }
+}
+
+var whiteboardModal = document.getElementById("whiteboardModal");
+var closeModalButton = document.getElementById("closeModalBtn");
+
+function closeWhiteboardModal() {
+  if (!whiteboardModal.classList.contains("open")) return;
+  whiteboardModal.classList.remove("open");
+  whiteboardModal.setAttribute("aria-hidden", "true");
+  if (lastProjectButton) lastProjectButton.focus();
+}
+
+function openWhiteboardModal(button, clip) {
+  lastProjectButton = button;
+  document.getElementById("modalMeta").textContent = clip.film + " • " + clip.topic;
+  document.getElementById("modalQuestion").textContent =
+    '"' + clip.question + '"' +
+    (clip.followUpQuestion ? "\n\nDEEPEN YOUR UNDERSTANDING\n" + '"' + clip.followUpQuestion + '"' : "");
+  whiteboardModal.classList.add("open");
+  whiteboardModal.setAttribute("aria-hidden", "false");
+  closeModalButton.focus();
+}
+
+closeModalButton.addEventListener("click", closeWhiteboardModal);
+document.addEventListener("keydown", function(e) {
+  if (!whiteboardModal.classList.contains("open")) return;
+  if (e.key === "Escape") {
+    e.preventDefault();
+    closeWhiteboardModal();
+  } else if (e.key === "Tab") {
+    e.preventDefault();
+    closeModalButton.focus();
+  }
+});
+searchInput.addEventListener("input", renderCards);
+
+searchInput.addEventListener("search", renderCards);
+ageFilter.addEventListener("change", renderCards);
+subjectFilter.addEventListener("change", renderCards);
+topicFilter.addEventListener("change", renderCards);
+filmFilter.addEventListener("change", renderCards);
+document.getElementById("resetFiltersBtn").addEventListener("click", function() {
+  searchInput.value = "";
+  ageFilter.value = "All";
+  subjectFilter.value = "All";
+  topicFilter.value = "All";
+  filmFilter.value = "All";
+  renderCards();
+});
+populateDiscoveryFilters();
+renderCards();
+</script>
+</body>
+</html>
