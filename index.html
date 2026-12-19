@@ -1538,7 +1538,7 @@ function renderCards() {
     var c = filtered[j];
     html += '<article class="card"><div>' +
       '<div class="tags"><span class="tag">' + escapeHTML(c.subject) + '</span><span class="tag age">' + escapeHTML(c.ageLabel) + '</span>' + (c.applicationType ? '<span class="tag application">' + escapeHTML(c.applicationType) + '</span>' : '') + (queryWords.length && c._searchTier === 1 ? '<span class="tag">Research-linked example</span>' : '') + '</div>' +
-      '<h2>' + escapeHTML(c.film) + '</h2><p><a class="watch-link" href="/' + escapeHTML(c.permalink) + '">Open / share this starter</a></p>' +
+      '<h2>' + escapeHTML(c.film) + '</h2><p><a class="watch-link" href="/' + escapeHTML(c.permalink) + '">Open individual starter</a></p>' +
       '<div class="topic-line">' + escapeHTML(c.topic) + '</div>' +
       (c.lesson ? '<div class="section-block"><span class="section-label">Suggested science lesson</span>' + escapeHTML(c.lesson) + '</div>' : '') +
       '<div class="section-block"><span class="section-label">Scene to locate</span>' + escapeHTML(c.whichBit) + '<div class="timestamp-note ' + (/locate/i.test(getTimestampLabel(c)) ? 'status-locate' : 'status-provisional') + '"><strong>Timing status:</strong> ' + escapeHTML(getTimestampLabel(c)) + '</div></div>' +
