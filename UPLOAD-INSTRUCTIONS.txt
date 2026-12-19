@@ -1,0 +1,9 @@
+SciFiStarters — static resource page release candidate
+
+Back up your existing GitHub repository first. Upload the contents of this folder to the existing publishing root (not the folder itself): index.html, starters/ (all subfolders), sitemap.xml and robots.txt. Keep existing CNAME, favicon files and other assets. Do not delete them. Check whether an existing robots.txt contains rules you need to preserve before replacing it.
+
+After GitHub Pages deploys, check the homepage, search Indiana Jones, open/share a starter, test whiteboard mode, and preview a video. Check https://scifistarters.org/sitemap.xml and submit it in Google Search Console. Indexing is not guaranteed.
+
+The separate maintenance package contains the unchanged master HTML and generator. Edit the master, then run: node generate.js master.html output-directory. Upload the regenerated output. Keep the maintenance files offline, not in the public repository. Existing URLs depend on film, subject, topic and age; changing these or duplicate lesson labels may change URLs, so retain old URLs or add redirects when editing those fields.
+
+All teaching text and source labels are inherited from the supplied master; no new research data or clips were added. Video rights, playback, scientific accuracy, confidential-content clearance and browser interaction have not been independently certified. The favicon assets were not supplied and must remain in the existing repository.

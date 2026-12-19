@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://scifistarters.org/sitemap.xml
