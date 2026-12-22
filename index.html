@@ -392,8 +392,8 @@ var STARTER_CLIPS = [
     whichBit:"Car-crushing scene: a powerful electromagnet is used in the process of lifting and crushing a car. Check the timestamp against the version you use.",
     howItLinks:"Introduces electromagnets in industrial settings and invites students to consider which parts of a vehicle are attracted to a magnet.",
     misconception:"An electromagnet does not attract every metal. It strongly attracts ferromagnetic materials such as iron and many steels, but not aluminium, copper or most other non-magnetic metals.",
-    question:"Would an electromagnet lift every part of a car equally well? Which materials in a car would it attract?",
-    answer:"An electromagnet strongly attracts iron and many types of steel. It would not strongly attract aluminium, copper, glass, plastic or rubber. A car contains a mixture of materials, so the magnet would act on some components much more strongly than others."
+    question:"Would this scene work with any car? Explain your answer. What if Goldfinger's car were made entirely of gold?",
+    answer:"No. Gold is a metal but is not ferromagnetic, so it would not be strongly attracted to the electromagnet. Steel contains iron and can be strongly attracted. An entirely aluminium car would also not be strongly attracted."
   },
   {
     film:"Thunderball (1965)",
@@ -1391,6 +1391,16 @@ var VIDEO_SOURCES = [
  {film:"WALL-E (2008)", scene:/seedling|plant/i, id:"L3wi0o7HMC4", title:"Wall-E Finds Life on Earth", channel:"Pixar", start:0},
  {film:"Big Hero 6 (2014)", scene:/microbots demonstration/i, id:"Dq56yYsgncc", title:"Mind-Controlled Microbots in Action", channel:"Disney Kids", start:0},
  {film:"On Her Majesty's Secret Service (1969)", scene:/bobsleigh sequence/i, id:"CJUaCxfC_Ow", title:"Bob Chase", channel:"James Bond 007", start:12}
+,
+ {film:"Doctor Who: The Runaway Bride (2006)", scene:/./, id:"4rSTRmkupUk", title:"Planet formation", channel:"BBC", start:0},
+ {film:"Doctor Who: Partners in Crime (2008)", scene:/./, id:"uD__LyLpymY", title:"Donna and the Doctor communicate", channel:"BBC", start:0},
+ {film:"Star Wars: Episode IV – A New Hope (1977)", scene:/./, id:"_J3EIFYsRVs", title:"Trench run", channel:"Official Star Wars", start:0},
+ {film:"Star Wars: Episode V – The Empire Strikes Back (1980)", scene:/./, id:"SHEFkHm20KQ", title:"Asteroid chase – storyboard comparison", channel:"Official Star Wars", start:0},
+ {film:"Star Wars: Attack of the Clones (2002)", scene:/./, id:"EmlHZKYxEUU", title:"Seismic charge scene", channel:"Official Star Wars", start:0},
+ {film:"Indiana Jones and the Kingdom of the Crystal Skull (2008)", scene:/./, id:"nFeQlyHM8oA", title:"Nuke the fridge", channel:"Paramount", start:0},
+ {film:"Superman III (1983)", scene:/./, id:"p1aWpCsLn40", title:"Coal to diamond", channel:"Movieclips", start:60},
+ {film:"Deep Impact (1998)", scene:/./, id:"VNtsVP42bOE", title:"Asteroid impact", channel:"Movieclips", start:0},
+ {film:"Ocean's Twelve (2004)", scene:/./, id:"fzAKSbtYBMU", title:"Laser security scene", channel:"Movieclips (Warner Bros credited)", start:0}
 ];
 STARTER_CLIPS.forEach(function(c) {
  if (c.film === "Fantastic Voyage (1966)") {
@@ -1426,7 +1436,7 @@ var viewingQuestionUpdates = {
   "How does the asteroid scene model the factors that affect the rate of a chemical reaction?": "As the Millennium Falcon and TIE fighters navigate the asteroid field, what factors make collisions more likely? How could these factors model the rate of a chemical reaction?",
   "How can a beam of light cut or damage a material, and what properties would a laser need to do this?": "Watch the laser beam and its effect on the table. How does the light travel from the laser to the table, and how can the beam damage the material?",
   "Why is water from a bath or tap more electrically conductive than very pure water, and why is electricity near water so dangerous?": "As you watch the bath scene, why is ordinary bath water able to conduct electricity better than very pure water? Why is electricity near water dangerous?",
-  "Would an electromagnet lift every part of a car equally well? Which materials in a car would it attract?": "As the electromagnet lifts the car, which of its materials would be strongly attracted to the magnet? Would every part be attracted equally?",
+  "Would this scene work with any car? Explain your answer. What if Goldfinger's car were made entirely of gold?": "Would this scene work with any car? Explain your answer. What if Goldfinger's car were made entirely of gold?",
   "Why can a rapid change in pressure be dangerous, and why should the scene not be treated as a scientifically accurate demonstration of decompression?": "As the pressure inside the chamber changes, why might a rapid change in pressure be dangerous? Why should the scene not be treated as a scientifically accurate demonstration of decompression?",
   "What is the relationship between DNA, genes and inherited characteristics, and why can't scientists simply choose or change every human characteristic?": "As the genetics laboratory scene describes changing inherited characteristics, how are DNA, genes and characteristics related? Why can't scientists simply choose or change every characteristic?",
   "How does a laser beam transfer energy to a material, and why would the effect depend on the material it hits?": "Watch the laser and its effect on the material it hits. How is energy transferred to the material, and why might a different material respond differently?",
@@ -1835,7 +1845,7 @@ const TEACHING_SEQUENCE = {
     ]
   },
   "starters/goldfinger-1964-physics-electromagnets-magnetic-materials-lower-secondary/": {
-    "focus": "How does the car-crushing scene link to electromagnets?",
+    "focus": "Would this scene work with any car? Explain your answer. What if Goldfinger's car were made entirely of gold?",
     "retrieval": [
       "What is a magnetic field?",
       "Name three materials used in vehicles.",
